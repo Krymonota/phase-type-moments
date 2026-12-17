@@ -1,0 +1,97 @@
+\section{Two polynomial certificates}\label{sec:algebra}
+
+Only two features of the sixth derivative matter at first.
+It appears linearly, and reducing it can only hurt the inequality.
+The fourth and fifth derivatives have a different useful property.
+No term of total order six can contain two of them. These facts
+let us reduce the four log-convexity constraints to two cases.
+
+\begin{proof}[Proof of Lemma~\ref{lem:scalar}]
+Replace $A(z)$ by $A(zX_2/X_3)$. This multiplies both sides
+by $(X_2/X_3)^{10}$ and makes the new $X_2$ and $X_3$ equal.
+Keep the same symbols for the rescaled derivatives. In this
+calculation $b$ denotes a ratio. Put
+\[
+ a=p_1,\qquad 1+x=X_1/X_2,\qquad
+ b=X_4/X_3,\qquad h=X_5/X_4=1+d .
+\]
+Then $a>0$, $x,d\ge0$, $1\le b\le h$ and
+\begin{equation}\label{eq:sh}
+  p_j=\frac{a(s)_{j-1}}{1+x}v_j\quad(2\le j\le 6),\qquad
+  (v_2,v_3,v_4,v_5,v_6)=(1,1,b,bh,e),\qquad e\ge bh^2.
+\end{equation}
+The derivative $p_6$ enters $m_6$ with coefficient $s$ and does
+not enter $m_4,m_5$. Thus take $e=bh^2$. No product involving
+two derivatives of order at least four occurs through order six.
+It follows that the three moments are affine functions of $b$ with
+$h$ fixed. The linear test \eqref{eq:linear} permits restriction to
+the two endpoints $b=h$ and $b=1$. We apply the test to the
+triple of moments because the determinant itself is quadratic
+in $b$. Label the two cases $L=3$ and $L=4$, respectively. In either case $v_j=(1+d)^{\max(0,j-L)}$.
+
+Set $w=s-2$ and clear denominators by forming
+\[
+ P_L=(1+x)^5\big[(s+4)m_4m_6-(s+5)m_5^2\big].
+\]
+The coefficient of $a^2$ in $P_L$ is
+$D(1+x)^3(1+d)^{2(5-L)}$, where
+$D=s^4(s+1)^2(s+2)^2(s+3)$. The only negative terms independent
+of $d$ are multiples of $a^3x^3$, $a^4x^3$ or $a^5x^3$ by
+powers of $w$. For example, the coefficient of $a^2 x^3 d^0$
+is $D$, and that of $a^3 x^3 d^0 w^{10}$ is $-2$.
+This suggests extracting the square $Da^2x^3(1-sa)^2$.
+The three terms of $B$ below address the three groups in order.
+After removing $Da^2B$, the remaining negative terms, apart from
+powers of $w$, are $a^3x^3d^j$ for $j=1,2,3$ and $a^4d^2$ when
+$L=3$, and $a^3x^jd$ for $j=0,1,2$ when $L=4$. These terms
+explain the two different corrections to $B$.
+\begin{align*}
+ B&=x^3(1-sa)^2+s^2ax^2\big(3-3ax+(ax)^2\big)
+           +4s^2a^2x^2(1-ax)^2,\\
+ B_3&=B+3x^3(d+d^2+d^3)(1-sa)^2+s^2a^2d(1-d)^2,\\
+ B_4&=B+a\big[w^2\big(6(1-d)^2+d^2\big)+12(w+1)(1-2d)^2\\
+    &\hspace{35mm}{}+6s^2x(1-3d+3d^2)+w^2x^2(1-d)^2\big].
+\end{align*}
+Both $B_3$ and $B_4$ are nonnegative, since
+$4(3-3v+v^2)=(2v-3)^2+3$ and
+$4(1-3d+3d^2)=3(1-2d)^2+1$.
+
+The required finite algebraic check is
+\begin{equation}\label{eq:cert}
+   P_L-Da^2 B_L-69120\,a^9 \in \mathbb{Z}_{\ge0}[a,x,d,w]
+   \qquad(L=3,4).
+\end{equation}
+Since $s=w+2$, this proves $P_L>0$ for $a>0$.
+
+To check the expansion, let $s$ be the exponent parameter in
+$F=(1-A)^{-s}$. Differentiate $(1-A)F'=sA'F$ a total of
+$j-1$ times to get
+\begin{equation}\label{eq:bell}
+ m_0=1,\qquad
+ m_j=\sum_{i=1}^{j}\left[s\binom{j-1}{i-1}+
+         \binom{j-1}{i}\right]p_i m_{j-i}.
+\end{equation}
+Here $\binom{j-1}{j}=0$.
+Replace $1/(1+x)$ in \eqref{eq:sh} by an indeterminate $q$.
+Use \eqref{eq:bell} for $j=1,\ldots,6$ and form the bracket in
+$P_L$. In this bracket replace each power $q^r$ by $(1+x)^{5-r}$,
+including $q^0$. Every factor $q$ costs at least two derivative
+orders, so $r\le5$. Subtract $Da^2B_L$ and collect like terms.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$P_L$} & \multicolumn{3}{c}{$P_L-Da^2B_L$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+$L$ & Terms & Negative & Terms & Negative & $[a^9x^0d^0w^0]$\\
+\midrule
+3 & 1,237 & 37 & 1,225 & 0 & 69,120\\
+4 & 885 & 40 & 870 & 0 & 69,120\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the coefficient of the pure power $a^9$.
+Subtracting $69120\,a^9$ therefore leaves only nonnegative
+coefficients, as claimed in \eqref{eq:cert}. The companion file
+\texttt{checks/polynomial.py} performs this expansion over the
+integers.
+\end{proof}

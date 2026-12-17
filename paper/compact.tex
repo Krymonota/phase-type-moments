@@ -1,0 +1,319 @@
+\section{What changes at fixed dimension}\label{sec:finite}
+
+Could chains with a fixed number of states violate the bound
+at orders approaching five from above? Such chains would have
+to converge, after rescaling and passing to a subsequence, to
+the equal-rate serial chain. We will rule out violations in a
+neighborhood of that chain.
+
+There are two obstacles to taking this limit. A holding rate can
+diverge, effectively removing a state. Also, a vanishing amount of
+probability on long paths can carry much of a high moment. We
+deal with the first problem by collapsing a fast state and with
+the second by normalizing the weighted law. Throughout this section
+we condition away any initial atom at zero.
+
+\subsection{Existence despite unbounded rates}
+
+O'Cinneide~\cite{OC} reports weak closure for phase-type laws of
+given order. We give a proof with the convention that a limit may
+have an atom at zero. This also tracks the loss of a state.
+
+\begin{lemma}[Eliminating a fast state]\label{lem:close}
+A proper weak limit of laws with at most $s$ phases has at most
+$s$ phases, allowing an initial zero atom. If along a subsequence
+one rate of departure tends to infinity, the limit has at most
+$s-1$ phases.
+\end{lemma}
+
+\begin{proof}
+Pad with unused states if needed. If all rates are bounded, take a converging
+subsequence of generators and initial vectors. Continuity of the
+matrix exponential identifies the limiting survival function at
+positive continuity points of the weak limit. Properness makes
+every reachable state transient. Remove all others.
+
+Otherwise take a subsequence with a fixed fastest state $i$ and
+mean holding time $\eps\to0$. Use the jump chain with probabilities
+$p_{j\ell}$ including absorption and with no self loops. Collapse
+each $j\to i\to\ell$ to $j\to\ell$. Redistribute initial mass
+at $i$ according to its jump probabilities. The new transition
+probabilities are $p_{j\ell}+p_{ji}p_{i\ell}$ for $j,\ell\ne i$.
+Give visits to $j$ mean hold $\tau_j+p_{ji}\eps$, where $\tau_j$
+was the original mean. Any self loops produced by the collapse can
+be removed by adding a geometric number of independent exponential
+holding times, which again gives an exponential time.
+The resulting chain has at most $s-1$ phases.
+
+Couple the two chains along the original jump path. At a retained
+visit to $j$, let $J$ be the next state of the original jump chain,
+possibly the absorbing state. Use the same unit exponential variable
+$E$ for the holding time at $j$ in both chains and an independent
+copy $E'$ for a possible visit to $i$. The original step takes
+$\tau_j E+\eps\ind_{\{J=i\}}E'$ and the reduced step takes
+$(\tau_j+p_{ji}\eps)E$. Their difference is
+\[
+  \eps\bigl(\ind_{\{J=i\}}E'-p_{ji}E\bigr).
+\]
+Given the past up to arrival at $j$, the indicator has mean
+$p_{ji}$ and is independent of $E,E'$. The difference thus has
+conditional mean zero and conditional second moment at most
+$4\eps^2$. Pad by zeros after absorption.
+Take $M=\lceil\eps^{-3/2}\rceil$. By orthogonality the sum of
+the first $M$ differences has second moment at most
+$4M\eps^2\to0$. The possible removed initial hold has mean at
+most $\eps$. Given a jump path with more than $M$ retained visits,
+the original duration dominates $\eps$ times a sum of $M$
+independent unit exponentials. This lower bound has mean
+$M\eps\to\infty$ and variance $M\eps^2\to0$.
+Tightness makes such paths negligible. The original and reduced
+times therefore have the same weak limit. Induct on the number of phases, with
+zero phases meaning a point mass at zero.
+\end{proof}
+
+\subsection{Taking limits of the weighted laws}
+
+Take real $k_j\ge1$ with $k_j\to k<\infty$ and strictly positive
+absorption times $T_j$ in $\Ph_s$.
+Rescale time so the probabilities
+\[
+  \nu_j(\dd t)=t^{k_j-1}\Prob(T_j\in\dd t)/\E T_j^{k_j-1}
+\]
+have mean one, and suppose their second moments $H_{k_j}(T_j)$
+are bounded. The common mean gives tightness. Pass to a weak
+limit $\nu$ along a subsequence
+realizing the lower limit of these second moments. The mean is
+one by uniform integrability. Put $p=k-1$. At any positive continuity
+point $b$ with mass above it, the conditional residual life
+$T_j-b\mid T_j>b$ is PH with the same transient matrix. Its limiting
+law, in variable $t-b$, is proportional to
+\begin{equation}\label{eq:rest}
+ \ind_{\{t>b\}}t^{-p}\nu(\dd t).
+\end{equation}
+For this convergence, the inverse weights are uniformly bounded
+above $b$ and converge uniformly on compact sets there. Tightness
+controls the contribution from large $t$.
+
+To recover a single law from these residuals, put
+$\mu(\dd t)=t^{-p}\nu(\dd t)$ on $(0,\infty)$ and
+$c_b=\mu((b,\infty))$. The limit in \eqref{eq:rest} is PH by
+Lemma~\ref{lem:close}. It has no mass at zero because $b$ is a
+continuity point. Write $f_b$ for its density in the variable $t-b$.
+Then $\mu$ has density $c_b f_b(t-b)$ on $(b,\infty)$.
+
+Each of these functions extends to an entire function of $t$,
+by the matrix exponential formula. For two choices of $b$ the
+extensions agree almost everywhere on the overlap, hence everywhere.
+Let $b$ decrease to zero through continuity points. The resulting
+common density is bounded near zero and integrable at infinity
+since $t^{-p}\le1$ for $t\ge1$. Thus $\mu$ has finite positive mass.
+Let $T_*$ have law $\mu/\mu((0,\infty))$. Its residual laws at
+these ages have densities $f_b$. They converge to the law of $T_*$
+as $b\downarrow0$, so Lemma~\ref{lem:close} gives $T_*\in\Ph_s$.
+
+Write $w=\nu((0,\infty))>0$. The biased law of $T_*$ is the
+restriction to positive times divided by $w$, with mean $1/w$.
+Consequently
+\begin{equation}\label{eq:weak}
+  L_s(k)\le H_k(T_*)=w\int t^2\nu(\dd t)
+           \le\liminf_j H_{k_j}(T_j).
+\end{equation}
+Choose $T_j$ so that $H_{k_j}(T_j)-L_s(k_j)\to0$. Then
+\eqref{eq:weak} proves lower semicontinuity. Upper semicontinuity
+follows because $L_s$ is the infimum over strictly positive PH
+times in $\Ph_s$, each giving a continuous function of $k$. Taking $k_j=k$ proves attainment. Since a
+strictly positive PH law has a density, $L_s(k)>1$. For any such
+minimizing sequence, equality throughout \eqref{eq:weak} forces $w=1$ and rules out any loss of
+second moment.
+
+\subsection{All states are needed}
+
+\begin{proposition}\label{prop:all}
+For $s\ge2$ and $k\ge1$, one has $L_s(k)<L_{s-1}(k)$.
+Suppose $T_j>0$ almost surely, $T_j\in\Ph_s$, $k_j\to k<\infty$
+with $k_j\ge1$, and $H_{k_j}(T_j)-L_s(k_j)\to0$. Normalize the
+weighted means to one as above. Then a subsequence has representations
+converging to a transient $s$-state representation of an optimizer
+at $k$.
+\end{proposition}
+
+\begin{proof}
+For a minimizer $T$ put $p=k-1$, $a=1/(H_k(T)-1)\ge s+p$
+and $c=m_{p+1}/(a m_p)$. The tangent test \eqref{eq:linear} gives
+\[
+ G(x)=x^p[x^2-2(a+1)cx+a(a+1)c^2],\qquad
+ \E G(X)\ge0,\quad \E G(T)=0
+\]
+for every $X\in\Ph_s$. Indeed, if $u=m_{p+1}(X)/m_p(X)$,
+\[
+ \frac{\E G(X)}{m_p(X)}=
+   \big(H_k(X)-1-1/a\big)u^2+(1+1/a)(u-ac)^2.
+\]
+Interpret $x^0=1$ also at zero.
+Suppose $T$ uses $d<s$ reachable states. Restrict $Q$ and $q$ to
+these states. Write $T_i$ for the absorption time when starting
+at $i$ and put $v_i=\E G(T_i)$. Then $v\ge0$, with zero on the initial
+support. At any $i$ with $v_i=0$, prepend an independent exponential
+of mean $\eps$, using one spare state. The right derivative at zero
+gives $\E G'(T_i)\ge0$. For powers $x^u$ with $0<u<1$ use the
+integrability of $x^{u-1}$ against the bounded density near zero.
+Larger powers follow by domination by polynomial moments.
+
+At such a state, integration by parts in the density column
+$\exp(Qt)q$ gives
+\[
+   (Qv)_i=-q_iG(0)-\E G'(T_i)\le0 .
+\]
+But at $v_i=0$ this is a sum of nonnegative terms $Q_{ij}v_j$.
+Thus zero propagates to all reachable neighbors and $v=0$.
+A nonnegative left eigenvector of $Q$ at its spectral abscissa
+exists by the Perron-Frobenius theorem after a diagonal shift.
+Normalize it
+to a starting law. Its survival function is exponential and its
+ratio is $1+1/(p+1)>1+1/a$. This makes the tangent strictly
+positive, a contradiction. Attainment in dimension $s-1$ proves
+the strict inequality.
+
+For the compactness assertion use \eqref{eq:rest}. Unbounded
+maximum rates along a subsequence would lower the dimension of
+every limiting residual to at most $s-1$, hence also that of
+$T_*$ by closure. Rates are therefore bounded. Tightness of a residual at any fixed $b>0$ with
+mass above it gives tightness of the original $T_j$ as well. Indeed,
+for $R>b$,
+\[
+ \Prob(T_j>R)\le\Prob(T_j-b>R-b\mid T_j>b).
+\] For a converging subsequence of their generators
+and initial vectors, bounded rates preclude a zero atom. The limit
+has the residuals of $T_*$, and sending $b$ to zero identifies it
+as $T_*$. All $s$ states must be reachable and hence transient.
+\end{proof}
+
+\subsection{Isolation near the serial chain}
+
+For $s=1$ the only positive law up to scale is exponential, so
+$K_1=\infty$. Let $s\ge2$ and suppose $k_j\ge1$, $k_j\to k$
+and $H_{k_j}(T_j)<\g(k_j)$ with $L_s(k)=\g(k)$.
+This sequence is asymptotically minimizing. We show that its limit
+in Proposition~\ref{prop:all} cannot be Erlang. To see why, first consider any
+$s$-state representation of $\er(s,b)$. Its Laplace transform
+has a pole of order $s$ at $-1/b$. Hence
+$\det(zI-Q)=(z+1/b)^s$. Writing $d_i=-Q_{ii}$, we have
+$\sum_i d_i=s/b$ and
+\[
+  \frac{s}{b^2}=\operatorname{tr}(Q^2)\ge\sum_i d_i^2
+       \ge\frac{1}{s}\left(\sum_i d_i\right)^2=\frac{s}{b^2}.
+\]
+Thus every rate is $1/b$. The nonnegative matrix $Q+I/b$ is
+nilpotent, so there is no cycle. Every path has at most $s$ holds.
+The mean $sb$ forces every path of positive probability to have all
+$s$ holds. A directed acyclic graph with such a path has a unique
+order of its vertices. The representation is therefore the
+equal-rate serial chain up to relabeling.
+
+Rescale all times by $1/b$ so that the limiting holding times
+have mean one. Use the individual mean holding times as coordinates
+together with the probabilities of exceptions, namely late starts and
+jumps that skip a state, go backwards or leave the chain early.
+From the last state the usual transition is absorption. The usual probabilities adjust
+to preserve the row sums. Moment ratios have continuous first
+derivatives in these coordinates, jointly in the order. Indeed,
+near a transient matrix a fixed-time norm contraction gives
+uniform exponential decay with a prefactor. The derivative formula
+for the exponential adds at most a linear factor in time. Near
+zero the densities and derivatives are uniformly bounded.
+
+Vary just one exceptional probability $\theta$ from zero. To
+first order this replaces a fraction $\theta$ of $\Gam(s,1)$ by
+$\Gam(s+r,1)$ with either $1-s\le r\le-1$ or $2\le r\le s$. The former skips holds, the latter repeats a segment.
+In the latter case the geometric series for repeated returns
+justifies the first-order calculation, since gamma moments grow
+polynomially in the number of returns. With $p=k-1$ we get
+\[
+  \left.\frac{\partial}{\partial\theta}\log H_k\right|_{\theta=0}
+  =\frac{\rise{s+r}{p}}{\rise{s}{p}}\,
+          \frac{r(r-1)}{(s+p)(s+p+1)}>0.
+\]
+Indeed, in the moment of order $p+i$ the relative contribution
+of the replacement is $(s+r)_{p+i}/(s)_{p+i}$. Taking the second
+difference for $i=0,1,2$ gives the displayed expression. All these
+partial derivatives stay positive in a common neighborhood. Decreasing exceptional probabilities to zero
+there only decreases $H_k$. Every serial law is a scale mixture
+of $\Gam(s,1)$ by \eqref{eq:dir}, so by \eqref{eq:linear} it
+satisfies the bound for all real orders. This excludes the proposed
+convergence.
+
+By descent and continuity the validity set is a closed initial
+interval. At a finite endpoint $K_s$ take violations at orders
+decreasing to $K_s$. Compactness and isolation give a non-Erlang
+optimizer at the endpoint. Uniqueness at order five now implies
+$K_s>5$. At any order below the endpoint the equality part of
+descent proves Erlang uniqueness. The remaining assertion on the
+slope follows from the next result.
+
+\subsection{A second crossing for the same law}
+
+\begin{proposition}\label{prop:cross}
+Let $T>0$ almost surely, with a non-Erlang law attaining $L_s(K)$
+at a finite order $K\ge1$. Put $p=K-1$ and set
+$a=1/(H_K(T)-1)$. For $h\ge0$ write
+\[
+  \Delta(h)=H_{K+h}(T)-1-\frac{1}{a+h}.
+\]
+Then $\Delta(0)=\Delta(1)=0$, $\Delta'(0)<0<\Delta'(1)$,
+$\Delta(h)<0$ for $0<h<1$ and $\Delta(h)>0$ for $1<h<2$.
+At $K=K_s$ the comparison here is precisely with $\g(K+h)$.
+\end{proposition}
+
+\begin{proof}
+Set $c=m_{p+1}/(a m_p)$ and
+$Y(t)=\E[T^p\exp(-tT)]/m_p$. Exponential tilting preserves
+the class also for small negative $t$, by the same construction
+as in Section~\ref{sec:down} above the spectral abscissa.
+Optimality gives $Y''Y\ge(1+1/a)(Y')^2$ with equality at zero.
+Thus $Y^{-1/a}$ is concave on $(-\eps,\infty)$, tangent at zero
+to $1+ct$. Its second derivative vanishes there, and so does the
+third, since the second has an interior maximum. It follows that
+\[
+ D(t)=Y(t)-(1+ct)^{-a}\ge0,\qquad D(t)=O(t^4)\quad(t\to0).
+\]
+Here $\eps$ can be reduced if needed. If $D$ were identically zero,
+removing the power bias would give a gamma law of shape $a-p\ge s$.
+The density of any positive PH law on at most $s$ states has leading
+power at zero of degree at most $s-1$. Indeed expand
+$\exp(-\lambda t)\alpha\exp((Q+\lambda I)t)q$ with
+$Q+\lambda I\ge0$ and use a shortest path to an exit. Thus the
+only possibility would be $\er(s,c)$.
+
+For $h\ge0$ put $d(h)=m_{p+h}/m_p-\rise{a}{h}c^h$. For
+noninteger $0<h<4$ the Mellin identity gives
+\begin{equation}\label{eq:mellin}
+ d(h)=\frac{1}{\Gamma(-h)}\int_0^\infty D(t)t^{-h-1}\dd t.
+\end{equation}
+To verify it, subtract the common Taylor terms through degree
+$\lfloor h\rfloor$ from each transform. For the exponential at a
+fixed $x>0$ the integral of the remainder is $x^h\Gamma(-h)$ by
+scaling and repeated integration by parts. Its constant sign
+permits integration against each distribution before subtraction.
+The integral in \eqref{eq:mellin}, before division by $\Gamma(-h)$,
+is strictly positive and continuous
+for $0\le h<4$. At infinity use boundedness of the density near
+zero to get $Y(t)=O(t^{-p-1})$. At zero use the fourth-order
+cancellation. Thus $d$ vanishes at $j=0,1,2,3$. Since $1/\Gamma(-h)$
+has a simple zero at each such $j$, the derivative $d'(j)$ has
+sign $(-1)^{j+1}$. At $j=0$ the right derivative suffices.
+For $j<h<j+1$, \eqref{eq:mellin} gives the same sign
+$(-1)^{j+1}$ for $d(h)$ itself.
+
+Put $R(h)=1+d(h)/[\rise{a}{h}c^h]$. The identity
+\[
+ \frac{H_{K+h}(T)}{1+1/(a+h)}
+        =\frac{R(h)R(h+2)}{R(h+1)^2}
+\]
+now proves all four strict sign statements. At each contact the
+three derivative contributions have the same sign after subtracting
+twice the middle one.
+\end{proof}
+
+This proves the slope in Theorem~\ref{th:finite}. The return
+to equality concerns one fixed law. Beyond a finite $K_s$ the
+optimal value remains strictly below the Erlang curve by descent.

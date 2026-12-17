@@ -1,0 +1,74 @@
+\section{What the bounds tell us}
+
+The fifth ratio is the last one that gives a valid state count
+through \eqref{eq:count} without further assumptions. The restriction
+comes from returns. On a path without returns the time is a sum
+of at most $s$ independent exponential holds. Padding with zero
+means and using \eqref{eq:dir} gives a scale mixture of an Erlang
+law of shape $s$. Thus acyclic chains satisfy the bound at every
+real order. The counterexamples in Section~\ref{sec:cycle} concern
+the larger PH class. Using one as a counterexample for a numerical
+integration method would require meeting the other conditions on
+that method as well.
+
+What happens with four or five states? Gottlieb et al.%
+~\cite[Remark~5]{GGL} report the bound at every integer order
+for chains whose strongly connected components have at most
+three states. The density argument in~\cite{RK} covers real
+orders in dimensions two and three. We have a finite threshold
+for every $s\ge6$. A second question is how few states suffice
+to violate the bound at order six. The example in
+Section~\ref{sec:cycle} uses 1,818. It leaves open whether
+a smaller network can do the same.
+
+For observed waiting times the target matters. The range test
+in Section~\ref{sec:range} can rule out a small model for the
+entire distribution. Proposition~\ref{prop:dense} shows why
+a one-state match to finitely many moments cannot in general be
+ruled out this way. Even a bound on the mean can change the
+answer, as in \eqref{eq:known-mean}. It matters whether that
+bound comes from information available before sampling.
+
+\section*{Code and verification}
+
+The \href{https://github.com/Krymonota/phase-type-moments}{companion
+repository \texttt{Krymonota/phase-type-moments}} contains the
+source, executable checks and the Lean proof.
+\IfFileExists{./revision.tex}{\input{./revision}\space}{}
+The Python checks use integer and rational arithmetic. They expand
+the two polynomial certificates, check the sign of each finite
+counterexample, reproduce the moment calculations and bound
+the error probabilities in \eqref{eq:known-mean} and
+Corollary~\ref{cor:range}.
+
+The Lean theorem \texttt{PhaseTypeMoments.scalar\_step} starts from
+the positive inputs and log-convexity in Lemma~\ref{lem:scalar}
+and the recurrence \eqref{eq:bell}. It proves the strict inequality
+in that lemma, including the rescaling, the two endpoints and the
+interpolation. The file \texttt{lean/Statement.lean} restates
+the result with the product and summation indices used in the
+paper. The formal proof does not cover the differentiation giving
+the recurrence, the probability arguments, the limits or the
+statistical tests.
+
+The paper, figures and \TeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+
+\paragraph{Contributions and use of AI.}
+I chose to pursue the mathematical questions about waiting times
+that arose in a broader project on marine science. I reviewed
+results and drafts throughout the project, redirected the work
+as it progressed and suggested using Lean. I also asked for
+clearer explanations of the proofs.
+
+OpenAI Codex, including GPT-6.3 Astra, located the conjecture
+of Weng, Yu and Zhu~\cite{WYZ}, developed the proofs and examples,
+wrote the code and drafted the manuscript. At my request, separate
+runs of Codex checked the arguments, references and calculations.
+
+I read the final manuscript and understand the main results and
+the ideas behind the proofs. I did not independently verify every
+proof step, calculation or line of Lean code. I take responsibility
+for the paper.

@@ -1,0 +1,236 @@
+\section{What can a sample establish?}\label{sec:sample}
+
+The six moments in Section~\ref{sec:fixed} with $m_6=685$ force
+at least 87 phases. Could a random sample from such a law even
+rule out a one-phase match to those moments? The answer depends
+on what the chain must reproduce.
+
+For a
+PH law $F$ of positive mean, write $D(F)$ for the least number
+of transient states representing $F$ itself. Recall that $M_j(F)$
+only asks for a match to the first $j$ moments. Always
+$M_j(F)\le D(F)$. We first consider $M_j(F)$, then turn to $D(F)$.
+For example, suppose 27 independent observations all lie within
+ten percent of a common positive value. We will see why this
+rules out $D(F)\le20$ at the five percent level, even when we
+choose the common value after seeing the data.
+
+\subsection{Why exact moment matching is hard to test}
+
+A rare long wait can change several moments while leaving almost
+every sample of a given size unchanged. Within the PH class we can
+arrange for the altered moments to match those of a single phase.
+
+\begin{proposition}\label{prop:dense}
+Fix a positive integer $r$. For every PH law $F$ of positive mean
+and $0<\eta<1$, there is a PH law $G$ of the form
+$(1-\eta)F+\eta H$ with $M_r(G)=1$. Consequently, for any fixed
+sample size, a test of $M_r=1$ with size at most $\alpha$ over
+all PH laws has rejection probability at most $\alpha$ at
+\emph{every} PH law.
+\end{proposition}
+
+\begin{proof}
+First, every sufficiently small perturbation of the vector
+$(1!,2!,\ldots,r!)$ can be realized by a PH law. To see this,
+take successive independent exponential stages of rate two,
+stopping after each with probability $1/2$, independently of the
+holding times. The total time is exponential of mean one, as
+summing the geometric series of Laplace transforms shows.
+
+Keep the first $r+1$ possible lengths as separate components with
+probabilities $2^{-\ell}$, $1\le\ell\le r+1$. The remaining
+component has probability $2^{-(r+1)}$ and consists of $r+1$
+stages followed by an independent exponential of mean one. Thus
+all components are finite PH laws. Keep this last weight fixed.
+The matrix taking the other weights to moments of orders zero
+through $r$ has entries $2^{-j}(\ell)_j$ in row $j$, column $\ell$.
+These polynomials have successive degrees zero through $r$ and the
+lengths are distinct. The matrix is invertible. Small perturbations
+with the zeroth moment fixed therefore keep all weights positive.
+
+For $L$ sufficiently large, choose a PH time $Z$ with
+\[
+  \E[Z^j]=j!-\frac{1-\eta}{\eta L^j}m_j(F),
+       \qquad 1\le j\le r .
+\]
+Let $H$ be the law of $LZ$. Then $m_j(G)=\eta L^j j!$ for
+$1\le j\le r$. A chain that starts in absorption with probability
+$1-\eta$ and otherwise waits an exponential time of mean $L$
+matches these moments.
+
+In a sample of size $n$ from $G$, the probability that all draws
+come from $F$ is $(1-\eta)^n$. Thus the rejection probability
+under $F$, multiplied by $(1-\eta)^n$, is at most $\alpha$.
+Let $\eta$ decrease to zero.
+\end{proof}
+
+The testing implication is an instance of Romano's total variation
+criterion~\cite[Theorem~1(i)]{Rom}, following the impossibility
+result of Bahadur and Savage~\cite{Bah} for the mean. Here the
+construction verifies the required density within the PH class,
+since $\sup_A|F(A)-G(A)|\le\eta$. The class has no common upper
+bound on time scales. If the fit must have no atom at zero,
+replace $m_j(F)$ in the formula for $Z$ by $m_j(F)-j!$.
+A mixture of two exponentials of means one and $L$ now fits the
+moments. The same argument applies to the hypothesis that at most
+two phases suffice with this restriction.
+
+\paragraph{What a bound on the mean changes.}
+Suppose we know in advance that $\E T\le B$ for some $B>0$.
+Then a one-state match to just three moments implies
+\begin{equation}\label{eq:known-mean}
+  \Prob(0.9B\le T\le1.1B)<0.7 .
+\end{equation}
+To see this, measure time in units of $B$. Write $\mu=\E T\le1$.
+A one-state fit gives $m_j=\mu j!b^{j-1}$ for $j=1,2,3$, where
+$b\ge\mu$ is the mean hold conditional on starting in the state.
+If $b\le0.6$, Markov's inequality gives an upper bound of $2/3$.
+
+Otherwise put $q(y)=y(1-y/4)^2$. The moments give
+$\E[q(T/b)]=3\mu/(8b)$. On $[0.9,11/6]$ the minimum of $q$
+occurs at an endpoint and exceeds $15/28$. For $0.6<b\le1$,
+a time in $[0.9,1.1]$ therefore gives $q(T/b)>15/28$.
+For $b\ge1$ it gives $bq(T/b)\ge q(T)>15/28$.
+In either case the nonnegative quantity on the left has mean
+at most $3/8$, which proves \eqref{eq:known-mean}.
+
+Thus if all nine independent waits in a fixed sample lie in
+the prescribed interval, we can reject a one-state fit to the
+first three moments at level $0.7^9<0.041$. We must know $B$
+before observing the sample.
+For example, an Erlang law of mean $B$ with 10,000 states has
+variance $B^2/10{,}000$. By Chebyshev's inequality the test
+rejects with probability at least $0.99^9>0.91$ under this law.
+
+\subsection{A test for the order of the distribution}
+
+Let $T_1,\ldots,T_n$ be independent, uncensored observations
+from $F$ with empirical distribution function $F_n$. To test
+$D(F)\le s$, choose an age $a\ge0$, a tilt $u>0$, an order
+$1\le k\le5$ and $\ell\in\R$. Put
+\begin{equation}\label{eq:kernel}
+ \begin{split}
+  g(x)&=e^{-ux}x^{k-1}P(x),\qquad
+  P(x)=x^2-2\ell x+\ell^2/\g(k),\quad x>0,\\
+  h(t)&=\begin{cases}
+           0 & t\le a,\\
+           g(t-a) & t>a .
+       \end{cases}
+ \end{split}
+\end{equation}
+Under the hypothesis, $\E[h(T)]\ge0$. Indeed the time remaining
+given survival to $a$ still admits $s$ phases, as does its
+exponential tilt. Apply Theorem~\ref{th:main} to that law in the
+linear form \eqref{eq:linear}, then multiply by the positive
+normalizing constants. Here the tilt has a second purpose. It
+keeps the contribution of an arbitrarily long observation bounded.
+
+\begin{samepage}
+\begin{proposition}\label{prop:sample}
+Let $0<\alpha<1$ and put
+\[
+ e_n=\sqrt{\frac{\log(2/\alpha)}{2n}},\qquad
+ V(h)=|g(0+)|+\int_0^\infty |g'(x)|\dd x .
+\]
+With probability at least $1-\alpha$, every choice in
+\eqref{eq:kernel} for which
+\begin{equation}\label{eq:test}
+   \frac1n\sum_{i=1}^n h(T_i)+e_n V(h)<0
+\end{equation}
+gives a valid lower bound $D(F)\ge s+1$. This holds simultaneously
+over the choices of $s,a,u,k,\ell$ at the given sample size.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The Dvoretzky-Kiefer-Wolfowitz inequality with Massart's
+constant~\cite{DKW,Massart} gives
+$\sup_t|F_n(t)-F(t)|\le e_n$ with probability at least $1-\alpha$.
+On this event the error in the sample mean of $h$ is at most
+$e_nV(h)$. To include ties and the jump at $a$, write
+\[
+ h(t)=g(0+)\ind_{\{t>a\}}
+       +\int_0^\infty\ind_{\{t>a+x\}}g'(x)\dd x .
+\]
+The two survival probabilities, empirical and true, differ by at
+most $e_n$ at every argument. The derivative is integrable near
+zero also for $1<k<2$, and the exponential controls the tail.
+This is the one-dimensional bounded variation estimate
+(cf.~\cite[Theorem~1]{AD}). Thus \eqref{eq:test} is impossible
+on this event for any $s\ge D(F)$.
+\end{proof}
+
+One can evaluate $V(h)$ from the successive values of $g$ at
+$0+$, its positive critical points and infinity, adding the jump
+from zero at the start. The critical points are the positive zeros
+of the cubic $(k-1-ux)P(x)+xP'(x)$. The search can be countable.
+Every strict rejection persists on approximating the parameters
+by rational numbers, taking $a$ from above to preserve ties and
+keeping $k=1$ fixed when it occurs. For $k>1$ the integral defining
+$V$ is locally continuous by dominated convergence. This test
+requires no fit of a generator. It need not detect every law
+outside $\Ph_s$.
+
+\subsection{A range test for 27 observations}\label{sec:range}
+
+For the 27 observations at the start of this section it pays to
+calibrate the range directly. The following is a separate test, with the
+sample size and relative width fixed in advance.
+
+\begin{corollary}\label{cor:range}
+If $D(F)\le20$ and $n=27$, then
+\[
+ \Prob\bigl(0<\min_i T_i,\ \max_i T_i\le(11/9)\min_i T_i\bigr)
+ \le (5/6)^{26}(27-26\cdot5/6)<0.047.
+\]
+\end{corollary}
+
+\begin{proof}
+For any $b>0$, apply \eqref{eq:kernel} to $T/b$ with $a=0$,
+$k=5$, $u=4.7$ and $\ell=1.01$. Since $\gamma_{20}(5)=25/24$,
+the function
+\[
+ f(x)=e^{4.7(1-x)}x^4\bigl(x^2-2.02x+1.01^2\cdot24/25\bigr)
+\]
+has nonnegative expectation at $T/b$. We use just two bounds,
+\[
+ f(x)\le 0.149\quad(x\ge0),\qquad
+ f(x)\le-0.0298\quad(0.9\le x\le1.1).
+\]
+For verification, the cubic above has roots in
+$(0.4528,0.4529)$, $(0.996,0.997)$ and $(1.847,1.848)$ by
+sign changes. The outer two are maxima. On either outer interval
+$[v,w]$ an upper bound is
+$e^{4.7(1-v)}w^4\max\{P(v),P(w)\}$. On $[0.9,1.1]$ the maximum
+occurs at an endpoint. The script \texttt{checks/sampling.py}
+checks these comparisons by rational bounds on the exponential.
+
+It follows that the mass of $[0.9b,1.1b]$ is at most
+$0.149/(0.149+0.0298)=5/6$. To allow a choice of $b$ after
+seeing the sample, use the order statistic argument for tolerance
+limits~\cite{Wilks}. Write $T_i=F^{-1}(U_i)$ using the generalized
+inverse and independent uniform variables on $(0,1)$.
+All observations in an interval of mass at most $p$ must come
+from uniforms in an interval of length at most $p$. This remains
+true at atoms, since $F(T_i-)\le U_i\le F(T_i)$.
+Integrating over the smallest uniform gives
+\[
+ \Prob\bigl(\max_i U_i-\min_i U_i\le p\bigr)
+   =n\int_0^1\min\{p,1-v\}^{n-1}\dd v
+   =p^{n-1}\bigl(n-(n-1)p\bigr).
+\]
+A positive sample fits in some $[0.9b,1.1b]$ exactly when its
+maximum is at most $11/9$ times its minimum. Take $p=5/6$.
+\end{proof}
+
+For comparison, the density bound of He et al.%
+~\cite[Lemma~1]{HHHT} implies $f(ct)\ge c^{s-1}f(t)$ for a PH
+density on positive times and $0<c<1$. Integrating gives
+$F(b)-F(cb)\le1-c^s$. At $s=20$ and $c=9/11$ this gives about
+$0.982$, compared with $5/6$ above. We have not optimized either
+the interval bound or the sample size.
+
+The range test assumes a fixed sample of independent waits from
+the same PH law. Selecting a narrow group within a larger sample
+or stopping when the test succeeds would require another calibration.

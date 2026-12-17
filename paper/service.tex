@@ -1,0 +1,23 @@
+% Positions are labelled by the number of stages still to complete.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(107,19)
+  \newcommand{\stage}[2]{%
+    \put(#1,4){\circle{7}}%
+    \put(#1,4){\makebox(0,0){\small $#2$}}}
+  \newcommand{\startat}[2]{%
+    \put(#1,16){\makebox(0,0){\small $#2\%$}}%
+    \put(#1,13){\vector(0,-1){5.5}}}
+  \stage{7}{26}\stage{37}{19}\stage{67}{2}\stage{83}{1}
+  \startat{7}{85}\startat{37}{5}\startat{67}{10}
+  \put(10.5,4){\line(1,0){7.5}}
+  \put(22,4){\makebox(0,0){$\cdots$}}
+  \put(26,4){\vector(1,0){7.5}}
+  \put(40.5,4){\line(1,0){7.5}}
+  \put(52,4){\makebox(0,0){$\cdots$}}
+  \put(56,4){\vector(1,0){7.5}}
+  \put(70.5,4){\vector(1,0){9}}
+  \put(86.5,4){\vector(1,0){9}}
+  \put(98,4){\makebox(0,0)[l]{\small Exit}}
+\end{picture}
+\end{center}

@@ -1,0 +1,201 @@
+\section{How a return lowers the ratio}\label{sec:cycle}
+
+In the diagram the chain leaves state 3 for the exit with
+probability $1-q$ or continues with probability $q$. A path that
+exits on its second visit has nine holding times in six states.
+A return can therefore reduce relative variance. The difficulty
+is that the number of returns is itself random.
+
+\input{ring}
+
+We let the ring grow and choose the exit probability so that
+almost all paths leave at the first opportunity. After weighting
+by $T^{k-1}$, almost all the mass will instead be on paths that
+make exactly one extra circuit.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} above order five]
+Put $p=k-1>4$. Take $T_1$ exponential. For $s\ge2$ arrange $s$
+states in a directed ring with independent unit-rate exponential
+holding times. Start at state 1. Choose $r\in\{1,\ldots,s\}$
+and $0<q<1$. On leaving state $r$, exit with probability $1-q$
+or continue with probability $q$. All other transitions are deterministic. The number $J$ of extra circuits has probabilities
+$(1-q)q^j$ for $j\ge0$, and $T\mid J=j$ is $\Gam(r+js,1)$.
+Under weighting by $T^p$ the circuit probabilities are proportional to
+\[
+ q^j (r+js)_p,\qquad j=0,1,\ldots,
+\]
+and the conditional shape increases by $p$. With expectations now
+taken under these weights, let $u=r+p+s\E J$. Total variance gives
+\begin{equation}\label{eq:ring}
+  H_k-1=\frac{1}{u}+\frac{s^2\Var J}{u^2}.
+\end{equation}
+If $J$ were always one, the first term would beat the Erlang
+value $1/(s+p)$ by about $r/s^2$ for $r=o(s)$. To keep the
+second term small, we ask that the relative weights at zero and
+two circuits both be $o(s^{-2})$. Their orders of magnitude are
+$(r/s)^p/q$ and $q$. The two requirements leave room for a
+slowly growing $r$ precisely when $p>4$.
+
+Choose $r=\lceil\log_2 s\rceil$ and $q=1/(s^2r)$. Relative to the
+weight at $j=1$, the weight at $j=0$ is $O_p(r^{p+1}s^{2-p})$
+and the sum at $j\ge 2$, even with a factor $j^2$, is
+$O_p(1/(s^2r))$. Here the subscript allows constants depending
+on $p$. Indeed $(v)_p\sim v^p$ as $v\to\infty$ and
+$\sum_{j\ge 2} j^{p+2}q^{j-1}=O_p(q)$. Both estimates are
+$o(s^{-2})$. Consequently $\E J=1+o(s^{-2})$ and
+$\Var J=o(s^{-2})$. Equation~\eqref{eq:ring} yields
+\[
+ H_k-\g(k)\sim-\frac{r}{s^2},\qquad
+ \frac{1}{H_k-1}-(s+p)\sim r .
+\]
+The choices of $r$ and $q$ do not depend on $p$.
+\end{proof}
+
+\subsection{An explicit sixth-order example}
+
+For a concrete violation at $k=6$, take
+$s=1818$ and a single exit gate at the initial state. Give this gate
+mean hold $x$ and continue with probability $q$, where
+\[
+   x=0.4516,\qquad q=1.886\cdot10^{-9}.
+\]
+These decimals are exact. All other states have mean hold one.
+Put $n=s-1$ and $\rho=q/(1-q)$.
+The transform is $(1-A(z))^{-1}$ with
+$A(z)=(1+\rho)xz+\rho((1-z)^{-n}-1)$. For an exact sign check
+one can use rational arithmetic in \eqref{eq:bell} with its
+\emph{exponent parameter} set to one and
+$p_1=(1+\rho)x+\rho n$, $p_j=\rho(n)_j$ for $2\le j\le7$.
+The ratio $m_5m_7/m_6^2-(s+6)/(s+5)$ lies strictly between
+$-3.13\cdot 10^{-12}$ and $-3.12\cdot 10^{-12}$.
+The difference is small, so the exact comparison matters here.
+
+\subsection{An upper estimate near the threshold}\label{sec:near}
+
+Keep the exit at the initial state. Fix $x,d,C>0$ and take
+$n=s-1$, $q=d/s^2$ and $p=4+C/\log s$, with natural logarithm.
+For all sufficiently large $s$ we have $0<q<1$ and $4<p\le5$.
+Conditionally on $J=j$ the duration is a sum of independent gamma
+variables of shapes $j(s-1)$ and $j+1$, with the second multiplied
+by $x$ and a zero first term if $j=0$. Write
+$w_j=q^j\E[T^p\mid J=j]/\sum_{i\ge0}q^i\E[T^p\mid J=i]$ for
+the probability of $j$ circuits after weighting. Then
+\begin{equation}\label{eq:weights}
+ \frac{w_0}{w_1}\sim\frac{24x^4\exp(-C)}{d s^2},
+ \qquad
+ \frac{w_2}{w_1}\sim\frac{16d}{s^2}.
+\end{equation}
+Indeed, for each fixed $j\ge1$ the ordinary moments of orders $z$
+divided by $(js)^z$ tend to one uniformly for $z$ in a compact
+positive interval. This follows by scaling the sum of exponentials
+and bounding a larger integer moment. The same bound with
+$[(1+j)s]^z$ and a fixed multiplicative constant works for every $j$.
+Thus the total contribution of $j\ge3$ to probability and to the
+first two moments of $T/s$ under power bias is $O(s^{-4})$.
+
+For $j=1$, take independent $Y\sim\Gam(n,1)$ and $W\sim\Gam(2,1)$.
+Uniformly for $4\le z\le7$,
+\begin{align*}
+ \frac{\E(Y+xW)^z}{(n)_z}
+  &=1+\frac{2xz}{n+z-1}
+      +\frac{3x^2 z(z-1)}{(n+z-1)(n+z-2)}+O(n^{-3}).
+\end{align*}
+Taylor's remainder is bounded by a constant times
+$W^3(Y^{z-3}+W^{z-3})$. The logarithm of the right side is
+\[
+ \frac{2xz}{n}
+ +\frac{-2xz(z-1)+3x^2z(z-1)-2x^2z^2}{n^2}
+ +O(n^{-3}).
+\]
+Its second forward difference at $p$ is
+$(-4x+2x^2)/n^2+O(n^{-3})$. The gamma factor alone gives the ratio
+$1+1/(n+p)$. Accounting for the difference between $n$ and $s$,
+the scaled contribution from a single circuit is $1-4x+2x^2$.
+For $j=0,1,2$ the conditional means of $T/s$ after weighting
+converge to $j$ and the variances go to zero. The change to the
+mean of $T/s$ from the rarer components is $O(s^{-2})$, and so
+alters the leading squared coefficient of variation by $O(s^{-3})$.
+The variance between the conditional means is
+$w_0+w_2+o(s^{-2})$, since the means for $j=0$ and $j=2$ are each
+asymptotically one unit from the mean for $j=1$. Total variance and
+\eqref{eq:weights} now give
+\[
+ \lim_{s\to\infty} s^2\big(H_{p+1}-\g(p+1)\big)
+    =1-4x+2x^2+\frac{24x^4\exp(-C)}{d}+16d .
+\]
+The constant $384$ comes from completing two squares. At
+$C=\log384$ the right side is
+\[
+  (1-2x)^2+\left(4\sqrt d-\frac{x^2}{4\sqrt d}\right)^2.
+\]
+It vanishes at $x=1/2$, $d=1/64$. With this choice the limit is
+$-1/4+96\exp(-C)$, strictly negative for every $C>\log384$.
+By Lemma~\ref{lem:down}, $K_s\le 5+C/\log s$ for all sufficiently
+large $s$. This proves the upper estimate in Theorem~\ref{th:finite}.
+
+\subsection{A finite endpoint in every dimension from six on}
+
+\begin{proposition}\label{prop:early}
+For every $s\ge6$ the bound fails at order $67$ for some law
+with $s$ transient states. In particular $K_s<67$ for every such $s$.
+\end{proposition}
+
+\begin{proof}
+For $6\le s\le9$ use a single gate as above. The table gives
+exact terminating decimals for the inputs. Its last column is a
+strict upper bound obtained by rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$&$k$&$x$&$q$&Upper bound on $H_k-\g(k)$\\
+\midrule
+6&67&0.886&$1.4\cdot10^{-8}$&$-3.40\cdot10^{-7}$\\
+7&30&0.77&$3\cdot10^{-7}$&$-2.00\cdot10^{-6}$\\
+8&22&0.71&$7\cdot10^{-7}$&$-2.19\cdot10^{-5}$\\
+9&18&0.66&$1.2\cdot10^{-6}$&$-3.58\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification, let $d_j=m_j/j!$, $d_0=1$. The gate transform gives
+\[
+ (1-q)d_j=xd_{j-1}+q\sum_{i=1}^{j}\binom{s-2+i}{i}d_{j-i},
+ \qquad H_k=\frac{(k+1)d_{k-1}d_{k+1}}{k\,d_k^2}.
+\]
+Failure at an earlier order implies failure at order 67 for
+some law in the same dimension by Lemma~\ref{lem:down}.
+
+For $s\ge10$ set $p=66$, $r=1$ and use equal rates. Put
+\[
+ A_j=\binom{p+js}{p},\qquad q=A_2^{-1/2},\qquad
+ h_s=\sqrt{A_2}/A_1.
+\]
+Relative to $J=1$, the biased masses at zero and two are both
+$h_s$. The ratios $A_{j+1}/A_j$ decrease by the product formula.
+Hence, for $i\ge1$, the relative mass at $J=1+i$ is at most
+$h_s^i$. Summing the resulting geometric series with weights $i^2$
+gives
+\[
+ W=\E[(J-1)^2]\le h_s+h_s\frac{1+h_s}{(1-h_s)^3}.
+\]
+For $s\ge10$ the sequence $s(s+1)h_s$ decreases. Its successive
+ratio, bounding the geometric mean of $(2s+p+i)/(2s+i)$ for
+$i=1,2$ by its first term, is at most
+\[
+ \frac{(s+2)(s+1)(2s+1+p)}{s(s+1+p)(2s+1)}<1 ,
+\]
+where the denominator minus numerator at $s=10+z$ is
+$62z^2+1102z+4686$. At $s=10$ the integer comparison is
+\[
+ h_{10}^2=\binom{86}{66}\bigg/\binom{76}{66}^{\!2}
+        <\left(\frac{9}{2000}\right)^2 .
+\]
+With $g(t)=1+(1+t)/(1-t)^3$ increasing on $[0,1)$, we get
+\[
+ s(s+1)W\le s(s+1)h_s g(h_s)
+ <110\,(9/2000)\,g(9/2000)
+ =\frac{143356367439}{143499732200}<1.
+\]
+Now $\E J\ge1-W$ by integrality and $\Var J\le W$. Thus in
+\eqref{eq:ring}, $u-(s+p)\ge1-sW>s^2 W$. It follows that
+$u(u-s-p)>(s+p)s^2\Var J$, exactly the required strict violation.
+\end{proof}

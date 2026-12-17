@@ -1,0 +1,135 @@
+\section{How much can the sixth moment reveal?}\label{sec:jump}
+
+For an integer $j\ge1$ and a PH law $T$, let $M_j(T)$ be the
+smallest number of transient states in a representation matching
+its first $j$ raw moments. The fit may have cycles or an initial atom at zero.
+It need not agree with the original law beyond the prescribed
+moments. Write $d_i(T)=m_i(T)/i!$ for $i\ge0$ and again omit
+the argument when it is clear. By Theorem~\ref{th:main}
+and \eqref{eq:count},
+\[
+  M_j\ge\lceil B_k\rceil\qquad
+  \text{for integers } 1\le k\le\min(5,j-1).
+\]
+
+\subsection{The example with 26 stages}
+
+Horv\'ath and Telek~\cite{HT} study how to match $2N-1$ feasible
+moments with an acyclic chain of order $N$. We will use a more
+restricted family to build the fit. For a common rate, fitting
+a mixture of Erlang laws reduces to a discrete moment problem
+on the possible lengths~\cite{CLMM}. We prove the lower bound
+even for chains with arbitrary returns.
+
+Let $w_\ell$ be the probability of starting with $\ell$ stages left.
+Each stage has an independent exponential duration of rate $r$.
+The different starts share the final stages. The chain therefore
+needs at most the largest length, and
+\begin{equation}\label{eq:mix}
+ d_j=r^{-j}\sum_\ell w_\ell\binom{\ell+j-1}{j}.
+\end{equation}
+For the service time $X$ in the introduction, take $r=1$ and weights $2/20,1/20,17/20$
+on lengths $2,19,26$. Then
+\[
+ 20(d_0,\ldots,d_6)=(20,465,6163,57030,411092,2456263,12651387).
+\]
+Using $H_k=(k+1)d_{k-1}d_{k+1}/(k d_k^2)$ gives
+\[
+ B_4(X)=\frac{301367968037}{12208432297}\in(24,25),\qquad
+ B_5(X)=\frac{26009482498729}{1039164281779}\in(25,26).
+\]
+Thus $M_5\ge25$ and $M_6\ge26$. The original chain gives $M_6=26$.
+
+For a matching upper bound on $M_5$, take a second chain $Y$ with
+rate $65/67$. The table gives its exact starting probabilities
+with common denominator $D=1779416329726151424$.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+$\ell$ & $D w_\ell$ & $w_\ell$ (approx.) &
+$\ell$ & $D w_\ell$ & $w_\ell$ (approx.)\\
+\midrule
+1 & 107959955038452825 & 0.0607 & 7  & 19430347449597700   & 0.0109\\
+3 & 25724564696673540  & 0.0145 & 24 & 23170208239632960   & 0.0130\\
+5 & 40952541008700090  & 0.0230 & 25 & 1562178713293094309 & 0.8779\\
+\bottomrule
+\end{tabular}
+\end{center}
+We obtained the weights by solving \eqref{eq:mix} for $j=0,\ldots,5$
+with the target values $d_j(X)$. The binomial polynomials have
+degrees zero to five and the six lengths are distinct, so the system
+is nonsingular. Direct substitution verifies $M_5=25$.
+
+How much would the sixth moment have to change to admit a fit of
+size 25? For any such fit $Z$ to the first five moments,
+\[
+ \frac{m_6(Z)}{m_6(X)}=\frac{H_5(Z)}{H_5(X)}
+     \ge \frac{30/29}{H_5(X)}
+     = 1+\frac{5062575709}{150825635553516}.
+\]
+The necessary increase is at least $0.00335\%$. In the displayed
+fit it is about $0.01637\%$. These bounds on the smallest increase
+assume the other five moments are exact.
+
+If all three moments in $H_5$ have relative errors at most $e<1$,
+the ratio can increase by a factor of at most
+$((1+e)/(1-e))^2$. At $e=8\cdot10^{-6}$ that factor is still
+smaller than $(30/29)/H_5(X)$. Thus errors of eight parts per
+million in these three inputs preserve the exclusion of 25 states.
+This is a deterministic tolerance, with no sampling assumptions.
+
+\paragraph{Can any one lower-order ratio detect the extra state?}
+Suppose we can reweight the law by $\exp(-uT)$ for $u\ge0$, or
+look at the time remaining at age $a\ge0$ conditional on survival.
+Each operation preserves the PH dimension bound. For the residual
+law, start the chain from the conditional distribution of its
+state at $a$. Even with these operations, no individual test
+$B_k$ with $1\le k\le4$ detects the need for a 26th state in $X$.
+
+To see this, let $n\ge1$ be an integer. Consider any mixture $X'$
+of Erlang laws at rate $r$ with lengths in $\{1,\ldots,n+1\}$. Tilting changes the rate to $r+u$
+and gives unnormalized weights $c^\ell w_\ell$, where $c=r/(r+u)$.
+Subtract $c^{n+1}w_\ell$. The remaining weights are nonnegative
+and supported on lengths at most $n$. For the residual law, condition on $X'>a$. The probability
+that no stage has ended is then $\exp(-ra)/\Prob(X'>a)$.
+On this event the remaining time has the original law, by
+memorylessness and the common rate. If a stage has ended, at
+most $n$ remain.
+These operations on Erlang mixtures are standard~\cite{WW}.
+
+Up to time scale, either operation thus gives a mixture of the
+original law and Erlangs of lengths at most $n$. The same holds
+after any finite sequence of operations, since the shorter
+components stay short. For the resulting law $Z$,
+\eqref{eq:linear} gives $H_k(Z)\ge\min\{H_k(X'),\gamma_n(k)\}$.
+Take $X'=X$ and $n=25$. We have $B_4(X)<25$. Every further tilt
+of $Z$ by $\exp(-uT)$ with $u\ge0$ still passes that test.
+Lemma~\ref{lem:down} gives $B_k(Z)\le25$ throughout $1\le k\le4$.
+This conclusion concerns each ratio separately. Knowing an entire
+survival curve would give more information.
+
+\input{fixed}
+
+\subsection{Prescribing the exact number of states}
+
+The preceding theorem gives bounds for a single fixed list of
+five moments. If we allow those five numbers to vary, we can also
+prescribe the exact state count after the sixth moment is added.
+\begin{theorem}[One additional moment]\label{th:jump}
+For each integer $n\ge2$ there is a strictly positive acyclic PH
+law for which
+\[
+                       M_5=3,\qquad M_6=n+2.
+\]
+Both numbers are unchanged if all fits must be strictly positive.
+The five-moment fit can be a mixture of three exponentials.
+\end{theorem}
+
+The proof in Appendix~\ref{sec:app} uses two sharply separated
+time scales.
+One part of the argument counts states with short expected total
+occupation. The other removes the time spent in two such states,
+then applies the fifth-order inequality to what remains. The
+appendix also shows that both this example and the service example
+occur on open sets of moment lists arbitrarily close to the given
+ones.

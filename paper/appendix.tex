@@ -1,0 +1,161 @@
+\appendix
+\section{Prescribing the state count after six moments}\label{sec:app}
+
+We first give a certificate depending only on six moments. It
+counts states according to expected total time in them, including
+returns. Even a state whose individual visits are brief may have
+large total occupation.
+
+\begin{lemma}[Separating short and long occupations]\label{lem:trace}
+Let $n\ge2$ be an integer and $g>0$. Suppose $d_1-d_4/g^3$, $d_3-d_4/g$ and $d_5-10g d_4$
+are positive and
+\begin{equation}\label{eq:split}
+  (d_1-d_4/g^3)(d_3-d_4/g)>d_2^2,\qquad
+  \frac{6d_4d_6}{5(d_5-10g d_4)^2}<\frac{n+4}{n+3}.
+\end{equation}
+Then $M_6\ge n+2$.
+\end{lemma}
+
+\begin{proof}
+Fix a fit with $s$ transient states, initial row $\beta$ of mass at most one, transient
+generator $Q$ and $N=(-Q)^{-1}$. Then $d_j=\beta N^j\ind$ for
+$j\ge1$. Write $h_i=N_{ii}$, the expected total occupation of
+$i$ starting from $i$. Call a state long if $h_i\ge g$.
+
+Consider paths hitting a long state. For $1\le j\le3$ their
+contribution to $d_j$ is at most $d_4/g^{4-j}$. Indeed condition
+on first hitting such a state $i$ at time $t$. The conditional
+$j$th moment divided by $j!$ is
+\[
+  \sum_{\ell=0}^j \frac{t^\ell}{\ell!}(N^{j-\ell}\ind)_i.
+\]
+Each term increases by at least a factor $g$ on increasing $j$
+by one, since $(N^{a+1}\ind)_i\ge h_i(N^a\ind)_i$. Paths avoiding
+all long states therefore have contributions $d'_1,d'_2,d'_3$
+with $d'_1d'_3>(d'_2)^2$. If there were at most one short state,
+such paths could only give a subprobability mixture of a single
+exponential and immediate absorption. This would give equality.
+
+We have found at least two short states. Delete the time in any
+two of them, leaving duration $S$.
+The trace on the other states is still a homogeneous chain.
+Indeed skip every excursion through the deleted states, including
+an initial excursion, and thin returns to the same state by summing
+a geometric number of exponential holds. This can produce a zero
+atom. This is the zero-one reward construction~\cite[p.~18]{HRBF}.
+Let $D$ be diagonal with $D_{ii}=1$ on retained states and
+$D_{ii}=0$ otherwise. Kac's
+moment formula~\cite[eq.~(4)]{FP} gives
+$d_j(S)=\beta(ND)^j\ind$ for $j\ge1$. To see this, integrate
+over $j$ ordered observation times in retained states and use the
+Markov property between successive times.
+
+Deleting an index $i$ at one specified position in a product
+contributing to $d_j$ costs at most $h_i d_{j-1}$ for $j\ge2$.
+In fact, for any states $a,b$,
+\[
+   N_{ai}N_{ib}\le h_iN_{ab},\qquad N_{ai}\le h_i.
+\]
+The first is the path product inequality~\cite{JS}.
+Indeed, the hitting probability of $i$ from $a$ is $N_{ai}/h_i$.
+Only
+occupation of $b$ after that hit is counted on the left of the
+first inequality. The second handles the last position. Summing
+over the two deleted states and five positions gives
+$d_5(S)\ge d_5-10g d_4>0$. Also $d_4(S)\le d_4$ and $d_6(S)\le d_6$.
+Thus $H_5(S)<(n+4)/(n+3)$. Theorem~\ref{th:main} forces at least
+$n$ retained states.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:jump}]
+For $0<\eps<1$ put $\eta=\eps^{7/2}$. With probability $\eta/(1+\eta)$ take
+an Erlang law of order $n$ and mean one. Otherwise choose between
+exponential laws of means $\eps$ and $\eps/2$ with equal probability.
+This uses $n+2$ states. For every integer $j\ge0$ the normalized moments satisfy
+\begin{equation}\label{eq:jumpmom}
+ (1+\eta)d_j=\eps^j u_j+\eta c_j,\qquad
+ u_j=(1+2^{-j})/2,\qquad c_j=\binom{n+j-1}{j}/n^j.
+\end{equation}
+For $j\le3$ the short part dominates as $\eps\downarrow0$, while
+for $j\ge4$ the long part dominates. For fixed $0<g<c_5/(10c_4)$ the ratio
+of the two sides of the first inequality in \eqref{eq:split}
+tends to $u_1u_3/u_2^2=27/25$. The left side of the second tends to
+$6c_4c_6/[5(c_5-10g c_4)^2]$. At $g=0$ this is
+$(n+5)/(n+4)<(n+4)/(n+3)$. Choose $g$ small and positive first,
+then $\eps$ small. The lemma gives the full lower bound.
+
+To match the first five moments, consider the two Hankel matrices
+$C_\ell=(d_{i+j+\ell})_{0\le i,j\le2}$, $\ell=0,1$.
+Both are positive definite for sufficiently small $\eps$.
+Divide their rows and columns in order by
+$\eps^{\ell/2},\eps^{1+\ell/2},\eps^{7/4}$.
+The limit has leading block $(u_{i+j+\ell})_{0\le i,j\le1}$,
+a positive definite Gram matrix on the two short scales, a
+positive last entry $c_{4+\ell}$ and zero intervening entries.
+The rank of $C_1$ forces at least three states even with an atom,
+by factoring $d_{i+j+1}=(\beta N^i)(N^{j+1}\ind)$.
+For general Hankel rank bounds see He and Zhang~\cite[Lemmas~3.1
+and~3.2]{HZ}.
+
+The exponential mixture fit is a classical moment construction
+\cite[p.~136]{Whitt}. For completeness, on polynomials of degree
+at most two define the inner product with Gram matrix $C_0$ in
+the power basis. Define $V$ by
+$\langle x^i,Vx^j\rangle=d_{i+j+1}$. It is positive definite
+and self-adjoint. Since $V^i1=x^i$ for $i\le2$, the vector $1$ is
+cyclic. Its spectral measure gives three distinct positive nodes
+with positive weights summing to one. Its moments through degree
+four are the entries of $C_0$, and the fifth is
+$\langle x^2,Vx^2\rangle=d_5$. Using the nodes as exponential
+means therefore reproduces $m_1,\ldots,m_5$.
+\end{proof}
+
+\paragraph{Exact example and scale of the effect.}
+For $n=25$, $\eps=10^{-12}$, $\eta=10^{-42}$ and $g=1/84100$,
+both matrices are positive definite. The first ratio in
+\eqref{eq:split} exceeds $1.07$, and the second left side is
+below $1.03556<29/28$. Thus the minimum rises from three to
+twenty-seven. Here $24.99<B_5<25$. These comparisons use only
+rational numbers in \eqref{eq:jumpmom}. The long branch is so rare
+that this example concerns exact inputs, with no assurance of
+recovery from a finite sample.
+
+\subsection*{Nearby moment lists}
+
+Do these examples depend on exact coincidences? Every neighborhood
+in $\R^6$ of either six-moment vector, the one in the service
+example or any of those in Theorem~\ref{th:jump} constructed above,
+contains a nonempty open set on which \emph{both} minimum state
+counts stay the same.
+
+For the service example, $B_4>24$ and $B_5>25$ persist under
+small changes of the moments. The six weights for the fit with
+25 stages depend continuously on the first five moments and
+stay positive. For Theorem~\ref{th:jump}, the strict tests in
+Lemma~\ref{lem:trace} and positive definiteness of $C_0,C_1$ also
+persist. It remains to realize a whole open set of six-moment lists
+with the original number $s$ of states.
+
+Write the original acyclic representation as $(\alpha_0,Q_0)$,
+with $Q_0$ upper triangular. Interpolate linearly to a positive
+starting row $\alpha_1$ of mass one and
+$Q_1=-\diag(1/b_i)$ with distinct $b_i>0$. At each interpolation
+parameter $0<t\le1$ all starting probabilities and exit rates are
+positive. Hence we can vary the diagonal of the generator and the
+first $s-1$ starting probabilities in a neighborhood, leaving the
+off-diagonal entries fixed.
+
+The Jacobian of $d_j=\alpha(-Q)^{-j}\ind$, $1\le j\le6$, in these
+coordinates has rank six at $t=1$. Indeed, a linear dependence
+between its rows with coefficients $a_j$ would give
+$R(x)=\sum_{j=1}^6a_j x^j$. The starting probabilities give
+$R(b_i)=c$ for all $i$, and the diagonal variations give
+$\alpha_{1,i}b_i^2R'(b_i)=0$. Thus $R-c$ has $s\ge4$ distinct
+double roots and degree at most six. It vanishes identically.
+Since $R(0)=0$, all $a_j$ are zero.
+
+A nonzero minor at $t=1$ is a rational function of $t$ and can
+have only finitely many zeros. It is therefore nonzero at points
+arbitrarily close to $t=0$. Varying the corresponding six
+coordinates and applying the inverse function theorem proves
+the claim. This argument gives no uniform tolerance as $s$ grows.

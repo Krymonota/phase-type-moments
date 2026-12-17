@@ -1,0 +1,132 @@
+\section{A simplex of renewal factors}\label{sec:simplex}
+
+The next argument conditions on parts of a path. We need an
+inequality for the resulting mixture, even though its moment
+ratio need not equal the average of the conditional ratios.
+For $\gamma>0$ and nonnegative $v_-,v_0,v_+$, the inequality
+$v_-v_+\ge\gamma v_0^2$ is equivalent to
+\begin{equation}\label{eq:linear}
+  v_+-2\ell v_0+\ell^2 v_-/\gamma\ \ge\ 0 \qquad(\ell\in\R).
+\end{equation}
+If $v_-=0$, both conditions reduce to $v_0=0$.
+For each $\ell$ the left side is linear in the three entries.
+The inequality therefore passes to mixtures. If a mixture with
+$v_->0$ attains equality, substitute its minimizing value
+$\ell=\gamma v_0/v_-$ in \eqref{eq:linear}. Almost every nonzero
+component must vanish in that test. Each then has positive first
+entry, attains equality and has the same minimizing $\ell$.
+Identically zero triples impose no condition. We will
+use this observation both on raw moments and on scaled derivatives.
+
+\subsection{Condition on the eventual departure}
+
+We begin with the decomposition of Gottlieb et al.%
+~\cite[proof of Theorem~7, Steps~1 and~2]{GGL}.
+Fix the starting state. Let $F(z)=\E\exp(zT)$ for $z$ near zero,
+$x$ be the mean time spent there on the first visit, $p<1$ the
+probability of ever returning after leaving and $r=p/(1-p)$.
+Write $U(z)$ for the moment generating function of the time away
+conditional on a return, and $V(z)$ for that of the time from
+departure to absorption conditional on no return. The chain may be absorbed immediately on departure, so $V$
+can include an atom at zero. If $p=0$, put $U\equiv1$. The first holding time is independent of the next state.
+The Markov property gives the renewal identity used in~\cite{RK},
+\[
+ F(z)=\frac{(1-p)V(z)+pU(z)F(z)}{1-xz}
+     =\frac{V(z)}{1-A(z)},\qquad
+ A(z)=(1+r)xz+r(U(z)-1).
+\]
+Each conditional time away uses at most $s-1$ transient states.
+Indeed stop at either boundary and condition on the desired one. If
+$h_i$ is its hitting probability from $i$, remove states with $h_i=0$,
+multiply the transition rate to $j$ by $h_j/h_i$ and reweight the
+starting distribution by $h_i$, then normalize it. For a transition to the chosen boundary use $h_j=1$ and to the
+other boundary use $h_j=0$. The first-step equations preserve total holding rates.
+A return requires a positive holding time in at least one other state.
+
+Here we iterate the decomposition on just one of the two terms.
+Split $V$ according to the state entered on departure. Repeat
+the argument on these terminal paths, leaving $U$ untouched.
+Each step removes one available state. This gives a finite mixture
+of products
+\begin{equation}\label{eq:prod}
+ \prod_{i=1}^{s}\frac{1}{1-A_i(z)},\qquad
+ A_i(z)=b_i z+r_i(U_i(z)-1),
+\end{equation}
+where $i$ indexes the successive factors. At a visited state
+let $x_i$ be its mean holding time in the current conditional
+chain, $r_i$ the expected number of returns and
+$b_i=(1+r_i)x_i$. If $r_i>0$, the excursion transform $U_i$
+comes from a law on at most $s-1$ phases. Pad shorter products
+with $b_i=r_i=0$. Whenever $r_i=0$, take $U_i\equiv1$.
+We have conditioned on the outcome of an excursion at each step.
+This avoids treating a last departure as a stopping time.
+
+\subsection{Mix all factors at once}
+
+The factors in \eqref{eq:prod} can differ at every state.
+Averaging over the simplex lets us treat them as one function
+raised to the same power $-s$ on every path.
+
+Let $E_i$ be independent unit exponentials. Their sum $G$ is
+$\Gam(s,1)$ and is independent of the uniform simplex vector
+$W=(W_1,\ldots,W_s)$, $W_i=E_i/G$, as follows by change of variables. Consequently
+\begin{equation}\label{eq:dir}
+ \prod_i(1-A_i(z))^{-1}
+ =\E\exp\left(\sum_i E_i A_i(z)\right)
+ =\E_W\left(1-\sum_i W_i A_i(z)\right)^{-s}.
+\end{equation}
+The identities hold on a common neighborhood of zero. One may
+differentiate under the last integral by compactness of the simplex.
+In fact the integrand is a duration transform. Given $W$ and $G$, start with the fixed time $G\sum_i W_i b_i$.
+For each $i$ add the durations of an independent Poisson number
+of excursions, with mean count $G W_i r_i$ and individual
+transform $U_i$. Integrating over $G$ gives the stated
+power.
+
+For each value of $W$ the average in \eqref{eq:dir} leaves one
+function $A=\sum_i W_i A_i$. Four inequalities among its first
+six derivatives will suffice.
+
+\begin{lemma}[Scalar step]\label{lem:scalar}
+Let $s\ge 2$ be real. Suppose $A$ is six times differentiable near
+zero, $A(0)=0$ and $p_j=A^{(j)}(0)>0$ for
+$1\le j\le 6$. Suppose the six numbers
+\[
+    X_j=\frac{p_j}{(s-1)_j},\qquad (v)_j=v(v+1)\cdots(v+j-1),
+\]
+are log-convex, meaning $X_j^2\le X_{j-1}X_{j+1}$ for $2\le j\le 5$.
+For $m_j=\left.\frac{\dd^j}{\dd z^j}(1-A(z))^{-s}\right|_{z=0}$,
+\[
+       (s+4)m_4m_6>(s+5)m_5^2 .
+\]
+\end{lemma}
+
+Here $m_j$ denotes a derivative. We do not assume that $(1-A)^{-s}$
+is a moment generating function. We prove the lemma in
+Section~\ref{sec:algebra}. Even when some
+of the four log-convexity inequalities are equalities, the output
+inequality is strict.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} through order five]
+Induct on $s$. One transient state gives an exponential law. At
+dimension $s$, use the induction hypothesis and Lemma~\ref{lem:down}
+in dimension $s-1$. The moments of every return divided by
+$(s-1)_j$ are therefore log-convex for $1\le j\le 6$. By
+\eqref{eq:linear} the sum of return contributions
+$\sum_i W_i r_i U_i^{(j)}(0)/(s-1)_j$ is log-convex. When a return
+is present, all six entries are positive for almost every $W$.
+The drift increases only the first entry, preserving log-convexity.
+Thus $A=\sum_i W_i A_i$ meets the hypotheses
+of Lemma~\ref{lem:scalar} whenever a return is present, for almost
+every $W$. Every such branch is strict at order five.
+
+With no returns, the integrand in \eqref{eq:dir} is an Erlang transform
+of scale $\sum W_i b_i$, with $b_i=0$ at padded factors.
+Its fifth ratio is sharp. Equality in the mixture forces that scale
+to be constant because $m_5/m_4=(s+4)\sum W_i b_i$.
+The simplex has full support, so all $s$ holds have the same
+positive mean, with no padding, and the scale is common across branches.
+This proves the bound and equality statement at order five.
+Lemma~\ref{lem:down} gives the lower orders. Reinstating an
+initial zero atom gives the stated distinction at $k=1$.
+\end{proof}

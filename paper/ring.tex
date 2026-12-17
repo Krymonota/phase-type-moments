@@ -1,0 +1,23 @@
+% A circuit through six states, with a choice only at state 3.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(108,28)
+  \newcommand{\stage}[3]{%
+    \put(#1,#2){\circle{6}}%
+    \put(#1,#2){\makebox(0,0){\small $#3$}}}
+  \stage{20}{22}{1}\stage{44}{22}{2}\stage{68}{22}{3}
+  \stage{68}{5}{4}\stage{44}{5}{5}\stage{20}{5}{6}
+  \put(13,22){\makebox(0,0)[r]{\small Start}}
+  \put(14,22){\vector(1,0){3}}
+  \put(23,22){\vector(1,0){18}}
+  \put(47,22){\vector(1,0){18}}
+  \put(71,22){\vector(1,0){21}}
+  \put(94,22){\makebox(0,0)[l]{\small Exit}}
+  \put(81.5,24.8){\makebox(0,0){\small $1-q$}}
+  \put(68,19){\vector(0,-1){11}}
+  \put(70,13.5){\makebox(0,0)[l]{\small $q$}}
+  \put(65,5){\vector(-1,0){18}}
+  \put(41,5){\vector(-1,0){18}}
+  \put(20,8){\vector(0,1){11}}
+\end{picture}
+\end{center}

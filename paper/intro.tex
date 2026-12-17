@@ -1,0 +1,156 @@
+\section{Matching five moments of a service time}
+
+A customer needs 2, 19 or 26 stages of service, with probabilities
+$0.10$, $0.05$ and $0.85$. The stage durations are independent
+exponential times of mean one, independent of the number of stages. The diagram shows
+one way to model the total service time. A state records how many
+stages remain. Customers who start at different points share the
+last stages.
+\input{service}
+\noindent
+Could a shorter chain reproduce the first five moments of the
+service time? The smallest such chain has 25 transient states. Once we include the sixth
+moment, we need all 26 states, even if the chain can revisit states
+or start in a state chosen at random. Section~\ref{sec:jump} gives the
+two chains. Their sixth moments differ by less than $0.017\%$.
+Here the moments are exact. Section~\ref{sec:sample} considers
+what we can infer from a sample.
+
+Fitting a small Markov chain to a few moments of a service time
+is a standard problem in queueing theory~\cite{OH,BHT}. Related questions
+arise in statistical kinetics. Barato and Seifert~\cite{BS}, for
+instance, studied what the skewness and kurtosis of cycle times can
+tell us about the number of intermediate states in a reaction with
+a single cycle. We use three
+adjacent raw moments and allow returns to any transient state.
+
+\subsection{The comparison}
+
+Let $T$ be the almost surely finite time to absorption in a
+time-homogeneous continuous-time Markov chain. For a positive
+integer $s$, let $\Ph_s$ be the class of such laws of positive
+mean with at most $s$ transient states. These are phase-type (PH) distributions. We allow a random
+initial state and an initial probability of absorption. We call a transient
+state a \emph{phase} and write $T\in\Ph_s$ when the law of $T$
+belongs to this class.
+
+Write $m_r(T)=\E[T^r]$ for real $r\ge0$, with $t^0=1$ also at $t=0$.
+We omit $T$ when the law is clear. In particular $m_0=1$ even if
+$\Prob(T=0)>0$. For real $k\ge1$ put
+\[
+  H_k(T)=\frac{m_{k-1}m_{k+1}}{m_k^2},\qquad
+  \g(k)=1+\frac{1}{s+k-1},\qquad
+  L_s(k)=\inf_{T\in\Ph_s}H_k(T).
+\]
+The ratio $H_1$ is one plus the squared coefficient of variation.
+For $k>1$ we give long waits more weight. If we give a time
+$t$ weight $t^{k-1}/m_{k-1}$, the mean and variance under the new
+law are $m_k/m_{k-1}$ and $m_{k+1}/m_{k-1}-(m_k/m_{k-1})^2$.
+Thus $H_k$ is one plus the squared coefficient of variation under
+this law.
+The sum of $s$ independent exponential times of common mean $b>0$
+has the Erlang law $\er(s,b)$ and satisfies $H_k=\g(k)$ at every order.
+
+Whenever $H_k\ge\g(k)$, we can read off a lower bound on $s$
+\begin{equation}\label{eq:count}
+  s\ge B_k(T),\qquad B_k(T)=\frac{1}{H_k(T)-1}-(k-1).
+\end{equation}
+We ask which values of $k$ make \eqref{eq:count} valid
+for every $s$. We use $\Gam(a,r)$ for the gamma law with shape $a$
+and rate $r$, so that $\er(s,b)=\Gam(s,1/b)$. We write $(v)_z=\Gamma(v+z)/\Gamma(v)$ for $v>0$ and
+$z>-v$. At an integer $j\ge1$ this is $v(v+1)\cdots(v+j-1)$.
+
+\begin{theorem}[Uniform threshold]\label{th:main}
+For $1\le k\le 5$ and every integer $s\ge 1$, $L_s(k)=\g(k)$.
+The minimizers are the Erlang laws $\er(s,b)$, $b>0$, with an
+optional atom at zero for $k>1$. There is a single sequence
+$T_s\in\Ph_s$ such that, for each fixed real $k>5$,
+\[
+ H_k(T_s)<\g(k)
+ \quad\text{for all sufficiently large }s,\qquad
+ \frac{1}{H_k(T_s)-1}-(s+k-1)\ \longrightarrow\ \infty .
+\]
+\end{theorem}
+
+In the counterexamples, the required size of the ring depends on
+$k$. What if we fix the number of states first?
+
+\begin{theorem}[Fixed dimension]\label{th:finite}
+For each $s$, the infimum $L_s(k)$ is attained, exceeds one
+and depends continuously on $k\ge1$. The orders at which $L_s(k)=\g(k)$ form an interval
+$[1,K_s]$ if its endpoint $K_s$ is finite and $[1,\infty)$ if
+$K_s=\infty$. In both cases
+\[
+  K_s>5\quad\text{for every finite }s,\qquad
+  \limsup_{s\to\infty}(K_s-5)\log s\le\log 384.
+\]
+For $1\le k<K_s$, every minimizer $T$ satisfies
+$(T\mid T>0)\sim\er(s,b)$ for some $b>0$, and $\Prob(T=0)=0$
+is also necessary at $k=1$. If $K_s<\infty$, a strictly positive non-Erlang law also attains
+the minimum at $K_s$. For each such law $T$, the derivative of
+$H_k(T)-\g(k)$ with respect to $k$ is strictly negative at $K_s$.
+\end{theorem}
+
+For example, $B_5$ uses moments four, five and six and never
+overestimates the required number of states. Moving one order higher, $B_6$ uses moments
+five, six and seven and can overestimate that number by an
+arbitrarily large amount. The second theorem explains
+why any search for violations close to order five has to consider
+large chains. Proposition~\ref{prop:early} gives $K_s<67$ for
+every $s\ge6$.
+
+\subsection{Earlier results}
+
+Aldous and Shepp~\cite{AS} minimized the coefficient of variation,
+which settles $k=1$. At equal means O'Cinneide's convex order
+comparison~\cite{OB,HHHT} also bounds individual moments of order at
+least one from below. Such bounds on the numerator and denominator
+do not by themselves bound their ratio. For integer $k$ the law weighted by $T^{k-1}$ admits a
+representation with at most $ks$ phases~\cite[Theorem~3.5]{BN}.
+Applying the variance bound to that representation gives
+$H_k\ge 1+1/(ks)$. For $s,k>1$ this is weaker than $\g(k)$.
+
+For acyclic chains the three-moment regions of Bobbio, Horv\'ath
+and Telek~\cite[Theorems~3.1 and~3.2]{BHT} include the lower bound
+on $H_2$. Osogami and Harchol-Balter~\cite[Lemmas~2 and~3]{OH}
+give a mixture comparison and this bound for their $r$-value.
+In work on strong stability preserving Runge-Kutta methods,
+Weng, Yu and Zhu~\cite[eq.~(4.4)]{WYZ} proposed the bound
+$H_k\ge\g(k)$ at every positive integer order. They gave the
+first two orders, proved the acyclic case and tested orders
+three to five numerically.
+
+Gottlieb et al.~\cite[Theorems~6 and~7, Example~2 and Remark~5]{GGL}
+gave a six-state counterexample at $k=71$. They also proved the
+second-order comparison, including the case of an initial atom,
+and reported a proof at $k=3$. Their example is a ring with one
+exit and two holding rates. A working note in the associated
+repository~\cite{RK} reduces the fourth-order problem to inequalities
+for the returns to one state. It leaves several boundary cases open.
+
+\subsection{Idea of the proof}
+
+A chain with $s$ states can visit one state a hundred times.
+If we count each visit as a new stage, we lose any useful bound
+on $s$. Instead, at the starting state we sum over all excursions
+that return there. Once the chain leaves for the last time, its
+remaining path uses at most $s-1$ states. Repeating this argument
+gives a finite mixture of products. Each has at most $s$ factors,
+one per state on the path left after erasing loops~\cite[Propositions~4.2 and~4.6]{Lawler}.
+
+For a chain without returns, a simplex average turns the product
+into a mixture of Erlang transforms~\cite[Theorem~6]{GGL}. With
+returns the same average gives transforms of the form $(1-A)^{-s}$.
+The first six derivatives of $A$ contain all the information we
+need. Induction on the number of states gives four inequalities
+among them. Two polynomial identities then give the bound at order
+five. We begin with the step that passes from this order to lower
+ones, since we also need it in the induction.
+
+Section~\ref{sec:cycle} shows how a single extra circuit can change
+the answer above order five. Section~\ref{sec:finite} studies the
+transition at fixed dimension. Readers interested in fitting moments
+can go directly to Section~\ref{sec:jump} after Theorem~\ref{th:main}.
+Section~\ref{sec:sample} explains why a sample can rule out a small
+chain for the whole law even when it cannot rule out a one-phase
+match to any fixed number of moments.

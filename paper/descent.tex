@@ -1,0 +1,67 @@
+\section{Descent in the order variable}\label{sec:down}
+
+To pass from order $K$ to order $k<K$, we have to remove a factor
+$t^{K-k}$ from the weight on a wait of length $t$. Conditioning on a
+suitable gamma variable will let us do this, provided the comparison
+at $K$ holds after every exponential tilt.
+
+We may assume $T>0$ almost surely. Conditioning on $T>0$
+leaves $H_k$ unchanged for $k>1$ and multiplies $H_1$ by
+$\Prob(T>0)$. For a strictly positive PH law write its density as
+$f(t)=\alpha\exp(tQ)q$, where $\alpha$ is the starting row,
+$Q$ is the transient block of the generator, $\ind$ is the column
+of ones and $q=-Q\ind$ is the column of exit rates. Exponential tilting by $\exp(-ut)$, $u\ge 0$, preserves
+the dimension bound~\cite{Asm,AAI}. In fact, let
+$I$ be the identity matrix and put $v=(uI-Q)^{-1}q$,
+$D=\diag(v)$.
+After removing unused states, $v>0$. The tilted density has representation
+\[
+  \frac{\alpha D}{\alpha v},\qquad D^{-1}(Q-uI)D,\qquad D^{-1}q
+\]
+for the start, subgenerator and exit column. The row sums of the
+new subgenerator are $-D^{-1}q$. Multiplying out the new density
+gives $\exp(-ut)f(t)/(\alpha v)$.
+
+Why introduce a gamma variable? The density of $Y/X$ at $u$,
+given $X=t$, will be proportional as a function of $t$ to
+$t^{K-k}\exp(-ut)$. Thus conditioning converts the weight at $k$
+to the tilted weight at $K$.
+
+\begin{lemma}[Descent]\label{lem:down}
+Let $T$ be a strictly positive PH time. Fix $1\le k<K$,
+$b=K-k$ and $a>b$.
+If all exponential tilts of $T$ by $\exp(-uT)$ for $u\ge0$
+satisfy $H_K\ge 1+1/a$, then $H_k(T)\ge 1+1/(a-b)$.
+More precisely, let $X$ have the $T^{k-1}$-weighted law, with mean $m$,
+and take an independent $Y\sim\Gam(b,1)$ (shape, rate).
+Put $U=Y/X$, $c=m/(a-b)$ and $Z=X+cY$. Then
+\begin{align}
+ m^2\left(H_k(T)-1-\frac{1}{a-b}\right)
+   &=\E\left[\Var(Z\mid U)-\frac{(\E[Z\mid U])^2}{a}\right]\nonumber\\
+   &\quad+\left(1+\frac1a\right)\Var(\E[Z\mid U]).      \label{eq:descent}
+\end{align}
+Both terms on the right are nonnegative.
+\end{lemma}
+
+\begin{proof}
+The conditional density of $U$ given $X=t$ is
+$t^b u^{b-1}\exp(-ut)/\Gamma(b)$. Thus the conditional law of $X$
+given $U=u$ weights the original law by $t^{K-1}\exp(-ut)$.
+As $Z=(1+cU)X$, its conditional variance is at least the squared
+conditional mean divided by $a$. The right side of
+\eqref{eq:descent} equals $\Var(Z)-(\E Z)^2/a$. Independence gives
+$\Var(Z)=m^2(H_k-1)+c^2 b$ and $\E Z=m+cb$, proving the identity.
+\end{proof}
+
+When $a=s+K-1$, equality in the lower-order bound forces
+$\E[Z\mid U]$ to be constant. Put
+$G(u)=\E[T^{K-1}\exp(-uT)]$. The density of $U$ is positive on
+$(0,\infty)$. By continuity,
+\[
+  -(1+cu)G'(u)/G(u)=m+cb=ac .
+\]
+Hence $G(u)/G(0)=(1+cu)^{-a}$. Uniqueness of Laplace transforms
+identifies the weighted law as gamma, and removing the power weight
+gives $\er(s,c)$. In particular an upper-order result in a smaller
+dimension supplies every lower real order in that dimension, including
+the ones needed in the induction below.

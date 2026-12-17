@@ -1,0 +1,134 @@
+\subsection{Five moments of a single exponential}\label{sec:fixed}
+
+The size of the increase need not be small. Keep the first five
+moments fixed at $m_j=j!$, just as for one exponential of mean one.
+Its sixth moment would be $720$. What happens if we reduce only
+that last number?
+
+To find the lower limit, consider
+\[
+ P(t)=t^3-9t^2+18t-6.
+\]
+With the prescribed moments, direct expansion gives
+$\E[P(T)^2]=m_6-684$. The polynomial has three positive simple
+roots. Thus $m_6\ge684$. Equality would require a distribution supported
+on the three roots, whereas a PH law of positive mean has a density
+on $(0,\infty)$. As $m_6$ decreases to $684$, the waiting time
+must concentrate near those roots.
+
+\begin{theorem}[A fixed five-moment list]\label{th:fixed}
+Let $m_j=j!$ for $1\le j\le5$ and $m_6=684+\delta$ with
+$0<\delta<36$. These moments are realizable, and
+\[
+ M_5=1,\qquad
+ \frac{91}{\delta}-5<M_6\le
+       3\left\lceil\frac{324}{\delta}\right\rceil+1 .
+\]
+\end{theorem}
+
+For $m_6=685$, using the fifth ratio directly gives
+$B_5=52/17$, hence a lower bound of only four states. The proof
+below applies the ratios to the time remaining after a suitable
+age. This raises the lower bound to 87.
+
+The table rounds the strict lower bound to the next admissible
+integer. The last column
+counts the states in the explicit construction below. The gap
+between the columns leaves room for smaller chains.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m_6$ & Lower bound on $M_6$ & Erlang order $q$ & States used ($3q+1$)\\
+\midrule
+$690$   & 11  & 48    & 145\\
+$685$   & 87  & 318   & 955\\
+$684.1$ & 906 & 3,234 & 9,703\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+\emph{Lower bound.}
+Write $r_1<r_2<r_3$ for the roots of $P$,
+$Q(t)=(t-r_1)(t-r_2)$ and $L=r_3-r_2$. Beyond the middle root,
+$Q(T)^2$ is a polynomial in the remaining time $T-r_2$ with
+nonnegative coefficients. This lets us combine three consecutive
+inequalities. For any fit with $s$ states we will show
+\begin{equation}\label{eq:gap}
+  \E[P(T)^2]\ge\frac{L^2}{s+5}\E[Q(T)^2].
+\end{equation}
+For $T\le r_2$ the stronger pointwise inequality
+$P(T)^2\ge L^2 Q(T)^2$ holds. For the other times let
+$U$ have the conditional law of $T-r_2$ given $T>r_2$.
+This choice of age serves two purposes. The remaining time is
+again PH with at most $s$ states, and
+\[
+ Q(r_2+U)^2=U^2(U+r_2-r_1)^2
+\]
+is a sum of powers of orders two, three and four with positive
+coefficients.
+
+Put $u_j=\E U^j$. For $j=2,3,4$ apply Theorem~\ref{th:main} at
+order $j+1$ to the remaining time. Completing the square gives
+\begin{align*}
+ \E[U^j(U-L)^2]
+ &\ge\frac{s+j+1}{s+j}\frac{u_{j+1}^2}{u_j}
+              -2L u_{j+1}+L^2u_j\\
+ &\ge \frac{L^2u_j}{s+j+1}\ge\frac{L^2u_j}{s+5}.
+\end{align*}
+Combining the three inequalities and restoring the probability
+of survival proves \eqref{eq:gap}.
+
+To evaluate the right side, put $r=r_3$. The prescribed moments
+give $\E[T^jP(T)]=0$ for $j=0,1,2$.
+As $Q(t)^2-Q(r)Q(t)=P(t)(t+2r-9)$, we get
+\[
+ \E[Q(T)^2]=P'(r)(r-7+6/r)=36/r,
+\]
+where the last equality uses $P(r)=0$. Evaluating $P$ at rational
+endpoints locates its roots in $(0,1)$, $(2.29,2.295)$ and
+$(6.289,6.290)$. Thus $36L^2/r>91$, giving the lower bound.
+
+\emph{Upper bound.}
+We give an explicit instance of moment matching by mixtures of
+Erlang laws of common order~\cite{JT}. Fix an integer $q\ge2$.
+Let $G$ have law $\Gam(q,1)$ and let $V$ be independent of $G$
+with density $(q-1)(1-v)^{q-2}$ on $(0,1)$. Since
+$\E V^j=j!/(q)_j$, the product $VG$ has moments $j!$.
+Replace $V$ by a three-point law $W$ with the same first five
+moments, independent of $G$. Then $WG$ uses at most $3q$ states.
+
+Here is the three-point construction and its error. The polynomial
+\[
+ A(v)=v^3-\frac{9v^2}{q+4}
+       +\frac{18v}{(q+3)(q+4)}
+       -\frac{6}{(q+2)(q+3)(q+4)}
+\]
+satisfies $\E[V^j A(V)]=0$ for $j=0,1,2$ by the moment formula.
+It has three simple roots in $(0,1)$. Otherwise multiplying $A$
+by the product of the linear factors at its interior sign changes
+would give a polynomial of constant sign and zero integral.
+Use those roots as nodes and the integrals of their quadratic
+Lagrange basis polynomials as weights. Division by $A$ shows
+that this rule integrates all polynomials of degree at most five
+exactly. Applying it to the squares of the basis polynomials
+shows that all weights are positive.
+
+Since $A(W)=0$ and $v^6-v^3A(v)$ has degree at most five, the
+sixth moment of $WG$ falls short of $720$ by
+\[
+ (q)_6\E[V^3A(V)]
+      =36\frac{(q-1)q(q+1)}{(q+2)(q+3)(q+4)}.
+\]
+Consequently $\E[(WG)^6]=684+\delta_q$, where
+\[
+ \delta_q=36\frac{9q^2+27q+24}{(q+2)(q+3)(q+4)}<\frac{324}{q}.
+\]
+As soon as $\delta_q\le\delta$, mix $WG$ with an exponential
+of mean one. A weight $(\delta-\delta_q)/(36-\delta_q)$ on the
+exponential gives exactly the desired sixth moment and costs at
+most one further state. The choice $q=\lceil324/\delta\rceil$
+always works. The smaller values of $q$ in the table follow by
+substitution in the exact formula for $\delta_q$.
+\end{proof}
