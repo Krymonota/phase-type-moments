@@ -1,6 +1,6 @@
 # A sharp threshold for moment ratios of phase-type distributions
 
-[Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Lean statement](lean/Statement.lean)
+[Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Calculations](checks/verify.py) · [Lean](lean/Statement.lean)
 
 A service time takes 2, 19 or 26 exponential stages. A chain with 25
 states can match its first five moments. The sixth moment rules out
@@ -16,8 +16,8 @@ From the repository root, run
 python3 checks/verify.py
 ```
 
-This uses only the Python standard library. The checks were tested
-with Python 3.13 and 3.15. Keep assertions enabled.
+The Python scripts use only the standard library. They were tested
+with Python 3.15.3. Keep assertions enabled.
 
 - [polynomial.py](checks/polynomial.py) expands the two certificates for the fifth ratio.
 - [rings.py](checks/rings.py) checks when a return makes a ratio too small.
@@ -75,8 +75,8 @@ The PDF links to the exact commit. The script publishes nothing.
 Niklas Friedrich Gerstner, *A sharp threshold for moment ratios of
 phase-type distributions*, manuscript, 2026.
 [Citation metadata](CITATION.cff) includes the author's ORCID.
+When citing a calculation, also give the Git revision.
 
 The paper, figures, TeX and prose are licensed under
-[CC BY 4.0](LICENSES/CC-BY-4.0.txt). The proof files, programs and
-build instructions in code are licensed under
+[CC BY 4.0](LICENSES/CC-BY-4.0.txt). The code is licensed under
 [Apache 2.0](LICENSES/Apache-2.0.txt). See [LICENSE](LICENSE).
