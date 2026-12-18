@@ -2,6 +2,8 @@
 
 [Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Calculations](checks/verify.py) · [Lean](lean/Statement.lean)
 
+[Hexagon preprint 2612.03584v1](https://hexagonmath.org/2612.03584v1) · 17 December 2026
+
 A service time takes 2, 19 or 26 exponential stages. A chain with 25
 states can match its first five moments. The sixth moment rules out
 every such chain, even one that can revisit states. The [opening
@@ -73,9 +75,11 @@ The PDF links to the exact commit. The script publishes nothing.
 ## Citation and licenses
 
 Niklas Friedrich Gerstner, *A sharp threshold for moment ratios of
-phase-type distributions*, manuscript, 2026.
+phase-type distributions*, [Hexagon 2612.03584v1](https://hexagonmath.org/2612.03584v1),
+17 December 2026.
 [Citation metadata](CITATION.cff) includes the author's ORCID.
-When citing a calculation, also give the Git revision.
+The [source revision for v1](https://github.com/Krymonota/phase-type-moments/tree/5eba31ac542bf5c82ff7c0eefc4bd68e347f3189)
+includes the calculations and Lean proofs.
 
 The paper, figures, TeX and prose are licensed under
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The code is licensed under

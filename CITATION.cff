@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript. To identify a computation, include the Git revision."
+message: "Please cite the Hexagon preprint. To identify a computation, include the Git revision."
 type: software
 title: "Proofs and calculations for A sharp threshold for moment ratios of phase-type distributions"
 authors:
@@ -9,7 +9,11 @@ authors:
 repository-code: "https://github.com/Krymonota/phase-type-moments"
 license: Apache-2.0
 preferred-citation:
-  type: unpublished
+  type: generic
+  status: preprint
+  version: "v1"
+  date-published: "2026-12-17"
+  notes: "Hexagon preprint 2612.03584v1"
   title: "A sharp threshold for moment ratios of phase-type distributions"
   authors:
     - family-names: Gerstner
@@ -17,4 +21,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-0572-2408"
   year: 2026
   license: CC-BY-4.0
-  url: "https://github.com/Krymonota/phase-type-moments"
+  url: "https://hexagonmath.org/2612.03584v1"
