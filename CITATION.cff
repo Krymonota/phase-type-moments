@@ -11,9 +11,9 @@ license: Apache-2.0
 preferred-citation:
   type: generic
   status: preprint
-  version: "v1"
-  date-published: "2026-12-17"
-  notes: "Hexagon preprint 2612.03584v1"
+  version: "v2"
+  date-published: "2026-12-18"
+  notes: "Hexagon preprint 2612.03584v2"
   title: "A sharp threshold for moment ratios of phase-type distributions"
   authors:
     - family-names: Gerstner
@@ -21,4 +21,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-0572-2408"
   year: 2026
   license: CC-BY-4.0
-  url: "https://hexagonmath.org/2612.03584v1"
+  url: "https://hexagonmath.org/2612.03584v2"

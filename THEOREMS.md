@@ -136,4 +136,4 @@ Separate two time scales. Remove the time spent in two short-lived states and ap
 
 ## What was checked
 
-The [Lean proof](lean/PhaseTypeMoments/Renewal.lean) starts at the recursive representation and derives the five integer bounds. The [formalization record](formalization.yaml) explains which probabilistic steps and real orders use the written argument. The [checks](checks/verify.py) expand the certificates and verify the examples. [Version 1](https://hexagonmath.org/2612.03584v1) gives the original descent argument.
+The [Lean proof](lean/PhaseTypeMoments/Renewal.lean) starts at the recursive representation and derives the five integer bounds. The [formalization record](formalization.yaml) explains which probabilistic steps and real orders use the written argument. The [checks](checks/verify.py) expand the certificates and verify the examples. [Version 2](https://hexagonmath.org/2612.03584v2) gives a direct proof for integer orders 1 through 5 in Section 4.1. [Version 1](https://hexagonmath.org/2612.03584v1) gives the original descent argument.
