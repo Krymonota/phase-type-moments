@@ -11,13 +11,13 @@
 
 **Assumptions.** Let $T$ be the time to absorption in a finite continuous-time Markov chain with at most $s\ge 1$ transient states. Its mean is positive. Write $m_r=\mathbb E[T^r]$, with $m_0=1$, and $H_k=m_{k-1}m_{k+1}/m_k^2$ for real $k\ge1$.
 
-**Result.** For $1\le k\le 5$, the minimum of $H_k$ is $1+1/(s+k-1)$. The minimizers are Erlang laws with $s$ equal-rate stages, with an optional atom at zero for $k>1$. Thus
+**Result.** For $1\le k\le 5$, the minimum of $H_k$ is $1+1/(s+k-1)$. The minimizers are Erlang laws with $s$ equal-rate stages, with an optional atom at zero for $k\gt 1$. Thus
 
 $$
 s\ge \frac{1}{H_k-1}-(k-1).
 $$
 
-There is a single sequence of rings that eventually violates the inequality for each fixed $k>5$. The amount by which the right side exceeds the number of states tends to infinity.
+There is a single sequence of rings that eventually violates the inequality for each fixed $k\gt 5$. The amount by which the right side exceeds the number of states tends to infinity.
 
 **Scope.** How large the ring needs to be depends on the order. The result gives no single size that works for all orders above five.
 
@@ -36,7 +36,7 @@ Sum over returns to a state before counting the remaining states. A scalar inequ
 
 **Assumptions.** Fix the number $s\ge1$ of available transient states and let $k\ge1$ be real. Minimize $H_k=m_{k-1}m_{k+1}/m_k^2$ over phase-type laws of positive mean with at most $s$ states.
 
-**Result.** The orders at which the Erlang value is minimal form an interval from 1 to an endpoint $K_s>5$, including the endpoint if it is finite. The endpoint can be infinite. The endpoints tend to 5 as $s$ grows, with
+**Result.** The orders at which the Erlang value is minimal form an interval from 1 to an endpoint $K_s\gt 5$, including the endpoint if it is finite. The endpoint can be infinite. The endpoints tend to 5 as $s$ grows, with
 
 $$
 \limsup_{s\to\infty}(K_s-5)\log s\le\log 384.
@@ -59,12 +59,12 @@ Collapse very fast states and normalize the weighted law to control rare long wa
 
 ## Keeping five moments unchanged
 
-**Assumptions.** Among all phase-type laws, fix the raw moments $m_j=j!$ for $1\le j\le 5$. Set $m_6=684+\delta$ with $0<\delta<36$.
+**Assumptions.** Among all phase-type laws, fix the raw moments $m_j=j!$ for $1\le j\le 5$. Set $m_6=684+\delta$ with $0\lt \delta\lt 36$.
 
 **Result.** One state fits the first five moments. The smallest number $M_6$ of transient states needed for all six satisfies
 
 $$
-\frac{91}{\delta}-5<M_6\le 3\left\lceil\frac{324}{\delta}\right\rceil+1.
+\frac{91}{\delta}-5\lt M_6\le 3\left\lceil\frac{324}{\delta}\right\rceil+1.
 $$
 
 For $m_6=685$, this gives $M_6\ge87$. The table after Theorem 7.1 sharpens the upper bound from 973 to **955** by taking Erlang order 318 in the construction.
@@ -87,7 +87,7 @@ Apply the moment bounds to the time remaining after a suitable age. This raises 
 <details>
 <summary>Show the answer</summary>
 
-**Refuted.** Here $\delta=1$. The strict lower bound is $M_6>86$, so at least 87 states are necessary.
+**Refuted.** Here $\delta=1$. The strict lower bound is $M_6\gt 86$, so at least 87 states are necessary.
 
 </details>
 

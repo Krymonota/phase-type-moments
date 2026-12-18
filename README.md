@@ -12,34 +12,6 @@ every such chain, even one that can revisit states. The [opening
 example](paper/intro.tex) and [its calculation](checks/fitting.py)
 are a short way into the paper.
 
-## Using the theorem index
-
-The [guide](THEOREMS.md) gives the assumptions, conclusion and proof
-idea for each theorem. The [index](theorems.json) also includes the
-original TeX and the source revision.
-
-With Node.js 24 or later, install the [command line tool](https://www.npmjs.com/package/@krymonota/theorems-json)
-once. From the repository root, try a case before reading the answer.
-
-```sh
-npm install --global --ignore-scripts @krymonota/theorems-json@1.0.0
-theorems list --locate
-theorems cases fixed-moments --questions-only
-theorems cases fixed-moments
-```
-
-After editing the index, regenerate the guide and run the same check
-as the [GitHub Action](.github/workflows/check.yml).
-
-```sh
-theorems render > THEOREMS.md
-theorems check --guide THEOREMS.md --complete
-```
-
-The check compares the guide and every quoted theorem with the local
-files. Read the surrounding definitions and check the summaries and
-source revision separately.
-
 ## Checking the calculations
 
 From the repository root, run
@@ -106,6 +78,30 @@ For a tagged version, check out that tag and run
 The script writes a source ZIP, a PDF built from that ZIP and their
 checksums to `dist/<tag>/`. The ZIP contains only the TeX files.
 The PDF links to the exact commit. The script publishes nothing.
+
+## Using the theorem index
+
+The [guide](THEOREMS.md) is ready to read. To find the original TeX
+or try a case before seeing its answer, use [theorems.json](https://www.npmjs.com/package/@krymonota/theorems-json)
+with Node.js 24 or later.
+
+```sh
+npm install --global --ignore-scripts @krymonota/theorems-json@1.0.0
+theorems list --locate
+theorems cases fixed-moments --questions-only
+theorems cases fixed-moments
+```
+
+After editing [the index](theorems.json), rebuild the guide and run
+the same check as the [GitHub Action](.github/workflows/check.yml).
+
+```sh
+theorems render > THEOREMS.md
+theorems check --guide THEOREMS.md --complete
+```
+
+The check compares each theorem with the local TeX and the guide with
+the index. Review the summaries and the source revision separately.
 
 ## Citation and licenses
 
