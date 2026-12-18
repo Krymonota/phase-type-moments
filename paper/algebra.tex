@@ -95,3 +95,58 @@ coefficients, as claimed in \eqref{eq:cert}. The companion file
 \texttt{checks/polynomial.py} performs this expansion over the
 integers.
 \end{proof}
+
+\subsection{An integer proof without descent}\label{sec:integer}
+
+There is a second way to close the induction for the five integer
+orders. It avoids applying the descent lemma to the excursion
+laws. This distinction matters for verification, since the argument
+then uses only moments through order six.
+
+\begin{proposition}[All five scalar inequalities]\label{prop:integer}
+Under the hypotheses of Lemma~\ref{lem:scalar}, put
+\[
+  D_k=(s+k-1)m_{k-1}m_{k+1}-(s+k)m_k^2 .
+\]
+Then $D_k>0$ for $k=1,\ldots,5$.
+\end{proposition}
+
+\begin{proof}
+The case $k=5$ is Lemma~\ref{lem:scalar}. For the other four,
+write $a=p_1$ and $t_j=X_{j+1}/X_j$ for $1\le j\le4$. Set
+\[
+ x=t_1,\qquad q=t_2-t_1,\qquad d=t_3-t_2,\qquad e=t_4-t_3 .
+\]
+Here $a,x>0$ and $q,d,e\ge0$. Use $p_{j+1}=p_j(s-1+j)t_j$
+and the recurrence \eqref{eq:bell}. To isolate the terms of
+uncertain sign put $C_1=C_2=0$ and
+\begin{align*}
+ C_3&=a^2x^2s^5(q-sa)^2,\\
+ C_4&=a^2x^2s^7q^2(q-sa)^2
+    +2a^3x^3s^7(s+2)^2(x-d)^2
+    +a^4xs^9q(q-4x)^2 .
+\end{align*}
+Substitute $s=2+w$. For each $k=1,\ldots,4$, expansion of
+$D_k-C_k$ in $a,x,q,d,e,w$ gives only nonnegative coefficients.
+In particular the coefficient of $a^{2k-1}x$ is $8$, $24$,
+$192$ and $2880$, respectively. This term is positive even when
+$q=d=e=w=0$. Since $C_k\ge0$, the claim follows.
+The files \texttt{checks/polynomial.py} and
+\texttt{IntegerOrders.lean} give the expansion and a formal
+proof of the inequalities, respectively.
+\end{proof}
+
+To see how the proposition applies, first condition on positive
+time. For each path integrate over the interior of its simplex,
+which has full measure. A branch without returns is an Erlang
+row $m_j=(s)_j b^j$ with $b>0$. On a branch with returns,
+the derivatives $p_1,\ldots,p_6$ are a positive weighted sum
+of excursion moments, with a nonnegative addition to $p_1$.
+By induction at budget $s-1$ and the linear tests
+\eqref{eq:linear}, the normalized entries are log-convex.
+The proposition now supplies all five inequalities at once.
+Averaging over the paths and simplex weights preserves them by
+the same tests. An initial probability $1-p$ of absorption,
+$0<p\le1$, divides $H_1$ by $p$ and leaves $H_2,\ldots,H_5$
+unchanged. The earlier argument still gives the equality cases
+and the passage to real orders.

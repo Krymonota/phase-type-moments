@@ -1,13 +1,17 @@
-"""Build the Lean modules, replay their proofs and inspect the paper statement."""
+"""Build the formal proofs, replay them and check the axioms of the selected results."""
 
 import subprocess
 from pathlib import Path
 
 LEAN = Path(__file__).resolve().parents[1] / "lean"
-EXPECTED = (
-    "'PhaseTypeMoments.scalar_step_one_based' depends on axioms: "
-    "[propext, Classical.choice, Quot.sound]"
+RESULTS = (
+    "PhaseTypeMoments.scalar_step",
+    "PhaseTypeMoments.scalar_step_one_based",
+    "PhaseTypeMoments.scalar_integer_steps",
+    "PhaseTypeMoments.RenewalModel.ratio",
+    "PhaseTypeMoments.RenewalModel.ratio_with_atom",
 )
+AXIOMS = "[propext, Classical.choice, Quot.sound]"
 
 
 def main():
@@ -18,14 +22,15 @@ def main():
     result = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", "Statement.lean"],
         cwd=LEAN,
-        check=False,
         text=True,
         stdout=subprocess.PIPE,
+        check=False,
     )
     print(result.stdout, end="")
     result.check_returncode()
-    if result.stdout.strip() != EXPECTED:
-        raise SystemExit("Unexpected axiom report for the scalar inequality.")
+    expected = [f"'{name}' depends on axioms: {AXIOMS}" for name in RESULTS]
+    if result.stdout.strip().splitlines() != expected:
+        raise SystemExit("Unexpected axiom report for the selected results.")
 
 
 if __name__ == "__main__":

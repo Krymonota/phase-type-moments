@@ -29,7 +29,7 @@ ruled out this way. Even a bound on the mean can change the
 answer, as in \eqref{eq:known-mean}. It matters whether that
 bound comes from information available before sampling.
 
-\section*{Code and verification}
+\section*{Code and verification}\label{proof-checks}
 
 The \href{https://github.com/Krymonota/phase-type-moments}{companion
 repository \texttt{Krymonota/phase-type-moments}} contains the
@@ -41,34 +41,35 @@ counterexample, reproduce the moment calculations and bound
 the error probabilities in \eqref{eq:known-mean} and
 Corollary~\ref{cor:range}.
 
-The Lean theorem \texttt{PhaseTypeMoments.scalar\_step} starts from
-the positive inputs and log-convexity in Lemma~\ref{lem:scalar}
-and the recurrence \eqref{eq:bell}. It proves the strict inequality
-in that lemma, including the rescaling, the two endpoints and the
-interpolation. The file \texttt{lean/Statement.lean} restates
-the result with the product and summation indices used in the
-paper. The formal proof does not cover the differentiation giving
-the recurrence, the probability arguments, the limits or the
-statistical tests.
+The Lean proof starts with the recursive representation in
+Section~\ref{sec:integer}. It treats each average as a positive
+linear functional on its domain. In the namespace
+\texttt{PhaseTypeMoments}, \texttt{scalar\_integer\_steps}
+proves Proposition~\ref{prop:integer} from the derivative data
+and recurrence. The theorem \texttt{RenewalModel.ratio} then
+derives the five integer bounds by induction, including the
+log-convexity inputs to the scalar step. The corollary
+\texttt{ratio\_with\_atom} handles initial absorption.
+The derivation of the representation from the chain, the equality
+cases, real orders, limits and statistical results use the written
+proofs.
 
 The paper, figures and \TeX{} source are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 The code is licensed under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
 
-\paragraph{Contributions and use of AI.}
-I chose to pursue the mathematical questions about waiting times
-that arose in a broader project on marine science. I reviewed
-results and drafts throughout the project, redirected the work
-as it progressed and suggested using Lean. I also asked for
-clearer explanations of the proofs.
+\paragraph{Contributions and use of AI.}\leavevmode\phantomsection\label{ai-use}%
+I came to this question about waiting times through a project in
+marine science. I chose to pursue it and asked for a comparison
+with earlier bounds, an explanation of where the fifth order
+enters and proofs that others could check in Lean.
 
-OpenAI Codex, including GPT-6.3 Astra, located the conjecture
-of Weng, Yu and Zhu~\cite{WYZ}, developed the proofs and examples,
-wrote the code and drafted the manuscript. At my request, separate
-runs of Codex checked the arguments, references and calculations.
+OpenAI Codex, including GPT-6.3 Astra, located the conjecture of
+Weng, Yu and Zhu~\cite{WYZ}, developed the proofs and examples,
+wrote the code and drafted the paper. Separate Codex runs reviewed
+the arguments, references and calculations.
 
-I read the final manuscript and understand the main results and
-the ideas behind the proofs. I did not independently verify every
-proof step, calculation or line of Lean code. I take responsibility
-for the paper.
+My review of the paper and its revisions focused on the main
+claims and the outline of the argument. I did not check the
+derivations or code in detail.

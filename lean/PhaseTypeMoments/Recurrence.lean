@@ -1,8 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 /-!
 # The moment recurrence
@@ -12,7 +14,7 @@ Here it is the starting assumption. The input `p j` and the output `m j`
 are raw derivatives at zero, with no division by factorials.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace PhaseTypeMoments
 

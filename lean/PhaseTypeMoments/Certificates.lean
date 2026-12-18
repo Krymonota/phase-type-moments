@@ -1,7 +1,9 @@
-import PhaseTypeMoments.Recurrence
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
+module
+
+public import PhaseTypeMoments.Recurrence
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
 
 /-!
 # The polynomial certificates
@@ -11,7 +13,7 @@ factor `s³ (s + 1)² a²` from the determinant. Working with this smaller
 polynomial keeps both endpoint expansions short enough for `ring_nf`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace PhaseTypeMoments
 
@@ -44,23 +46,23 @@ alone. These terms cancel in the determinant. We write the remainder
 as `s * R` after removing the common factor `s (s + 1) a`.
 -/
 
-private def N₄ (s z a : ℝ) : ℝ := (s + 2) * (s + 3) * a ^ 3 * z ^ 2
+def N₄ (s z a : ℝ) : ℝ := (s + 2) * (s + 3) * a ^ 3 * z ^ 2
 
-private def N₅ (s z a : ℝ) : ℝ := (s + 2) * (s + 3) * (s + 4) * a ^ 4 * z ^ 2
+def N₅ (s z a : ℝ) : ℝ := (s + 2) * (s + 3) * (s + 4) * a ^ 4 * z ^ 2
 
-private def N₆ (s z a : ℝ) : ℝ :=
+def N₆ (s z a : ℝ) : ℝ :=
   (s + 2) * (s + 3) * (s + 4) * (s + 5) * a ^ 5 * z ^ 3
 
-private def R₄ (s z a b : ℝ) : ℝ :=
+def R₄ (s z a b : ℝ) : ℝ :=
   (s + 2) * b * z + (4 * (s + 1) * z + 3 * s) * a + 6 * (s + 2) * a ^ 2 * z
 
-private def R₅ (s z a b c : ℝ) : ℝ :=
+def R₅ (s z a b c : ℝ) : ℝ :=
   (s + 2) * (s + 3) * c * z +
     (5 * (s + 1) * (s + 2) * b * z + 10 * s * (s + 1)) * a +
     (10 * (s + 1) * (s + 2) * z + 15 * s * (s + 2)) * a ^ 2 +
     10 * (s + 2) * (s + 3) * a ^ 3 * z
 
-private def R₆ (s z a b c e : ℝ) : ℝ :=
+def R₆ (s z a b c e : ℝ) : ℝ :=
   (s + 2) * (s + 3) * (s + 4) * e * z ^ 2 +
     (6 * (s + 1) * (s + 2) * (s + 3) * c * z ^ 2 +
       15 * s * (s + 1) * (s + 2) * b * z + 10 * s * (s + 1) ^ 2 * z) * a +

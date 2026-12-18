@@ -1,5 +1,7 @@
-import PhaseTypeMoments.Certificates
-import Mathlib.Tactic.Linarith
+module
+
+public import PhaseTypeMoments.Certificates
+public import Mathlib.Tactic.Linarith
 
 /-!
 # From the two endpoints to the normalized inequality
@@ -9,7 +11,7 @@ on the three moments. At fixed `h` each test is affine in `b` once the
 sixth weight takes its smallest allowed value `b * h ^ 2`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace PhaseTypeMoments
 

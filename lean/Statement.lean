@@ -1,4 +1,6 @@
-import PhaseTypeMoments
+module
+
+public import PhaseTypeMoments
 
 /-!
 # The scalar step in the notation of the paper
@@ -8,6 +10,8 @@ sums over the indices `1, …, j`. In Lean this set is the image of
 `0, …, j - 1` under `Nat.succ`. The proof translates both conventions
 before applying the scalar inequality.
 -/
+
+@[expose] public noncomputable section
 
 namespace PhaseTypeMoments
 
@@ -37,6 +41,10 @@ theorem scalar_step_one_based {s : ℝ} {p m : ℕ → ℝ}
     rw [hrec (n + 1) (by omega) (by omega), Finset.sum_image Nat.succ_injective.injOn]
     simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel, Nat.add_sub_add_right]
 
-#print axioms scalar_step_one_based
-
 end PhaseTypeMoments
+
+#print axioms PhaseTypeMoments.scalar_step
+#print axioms PhaseTypeMoments.scalar_step_one_based
+#print axioms PhaseTypeMoments.scalar_integer_steps
+#print axioms PhaseTypeMoments.RenewalModel.ratio
+#print axioms PhaseTypeMoments.RenewalModel.ratio_with_atom
