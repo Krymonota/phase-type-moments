@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Krymonota/theorems.json/0dce600b24485f4f8bdba843d2f15c8df593db7a/schema/theorems.schema.json",
+  "version": "1.0.0",
+  "title": "A sharp threshold for moment ratios of phase-type distributions",
+  "document": {
+    "repository": "https://github.com/Krymonota/phase-type-moments",
+    "revision": "5eba31ac542bf5c82ff7c0eefc4bd68e347f3189"
+  },
+  "verification": "The [preprint](https://hexagonmath.org/2612.03584v1) proves the four results. [Lean](lean/Statement.lean) checks the strict scalar inequality in the proof of the first theorem, starting from the recurrence and log-convexity. The [calculations](checks/verify.py) check finite examples and identities. The [formalization record](formalization.yaml) describes the scope of the Lean proof.",
+  "results": [
+    {
+      "id": "uniform-threshold",
+      "title": "When does a moment ratio count states?",
+      "question": "Can three consecutive moments rule out a small Markov model?",
+      "assumptions": "Let $T$ be the time to absorption in a finite continuous-time Markov chain with at most $s\\ge 1$ transient states. Its mean is positive. Write $m_r=\\mathbb E[T^r]$, with $m_0=1$, and $H_k=m_{k-1}m_{k+1}/m_k^2$ for real $k\\ge1$.",
+      "conclusion": "For $1\\le k\\le 5$, the minimum of $H_k$ is $1+1/(s+k-1)$. The minimizers are Erlang laws with $s$ equal-rate stages, with an optional atom at zero for $k>1$. Thus\n\n$$\ns\\ge \\frac{1}{H_k-1}-(k-1).\n$$\n\nThere is a single sequence of rings that eventually violates the inequality for each fixed $k>5$. The amount by which the right side exceeds the number of states tends to infinity.",
+      "idea": "Sum over returns to a state before counting the remaining states. A scalar inequality gives order five and interpolation reaches the lower orders.",
+      "scope": "How large the ring needs to be depends on the order. The result gives no single size that works for all orders above five.",
+      "source": {
+        "file": "paper/intro.tex",
+        "label": "th:main",
+        "tex": "\\begin{theorem}[Uniform threshold]\\label{th:main}\nFor $1\\le k\\le 5$ and every integer $s\\ge 1$, $L_s(k)=\\g(k)$.\nThe minimizers are the Erlang laws $\\er(s,b)$, $b>0$, with an\noptional atom at zero for $k>1$. There is a single sequence\n$T_s\\in\\Ph_s$ such that, for each fixed real $k>5$,\n\\[\n H_k(T_s)<\\g(k)\n \\quad\\text{for all sufficiently large }s,\\qquad\n \\frac{1}{H_k(T_s)-1}-(s+k-1)\\ \\longrightarrow\\ \\infty .\n\\]\n\\end{theorem}"
+      }
+    },
+    {
+      "id": "fixed-size",
+      "title": "Fixing the number of states",
+      "question": "Does the same threshold apply when the number of states is fixed?",
+      "assumptions": "Fix the number $s\\ge1$ of available transient states and let $k\\ge1$ be real. Minimize $H_k=m_{k-1}m_{k+1}/m_k^2$ over phase-type laws of positive mean with at most $s$ states.",
+      "conclusion": "The orders at which the Erlang value is minimal form an interval from 1 to an endpoint $K_s>5$, including the endpoint if it is finite. The endpoint can be infinite. The endpoints tend to 5 as $s$ grows, with\n\n$$\n\\limsup_{s\\to\\infty}(K_s-5)\\log s\\le\\log 384.\n$$\n\nBefore the endpoint, every minimizer conditioned on positive time is Erlang with $s$ equal-rate stages. At $k=1$ the law must also have no mass at zero. At a finite endpoint a strictly positive non-Erlang law also attains the minimum.",
+      "idea": "Collapse very fast states and normalize the weighted law to control rare long waits. Then rule out violations near the equal-rate chain.",
+      "scope": "The result does not give a closed formula for every endpoint.",
+      "source": {
+        "file": "paper/intro.tex",
+        "label": "th:finite",
+        "tex": "\\begin{theorem}[Fixed dimension]\\label{th:finite}\nFor each $s$, the infimum $L_s(k)$ is attained, exceeds one\nand depends continuously on $k\\ge1$. The orders at which $L_s(k)=\\g(k)$ form an interval\n$[1,K_s]$ if its endpoint $K_s$ is finite and $[1,\\infty)$ if\n$K_s=\\infty$. In both cases\n\\[\n  K_s>5\\quad\\text{for every finite }s,\\qquad\n  \\limsup_{s\\to\\infty}(K_s-5)\\log s\\le\\log 384.\n\\]\nFor $1\\le k<K_s$, every minimizer $T$ satisfies\n$(T\\mid T>0)\\sim\\er(s,b)$ for some $b>0$, and $\\Prob(T=0)=0$\nis also necessary at $k=1$. If $K_s<\\infty$, a strictly positive non-Erlang law also attains\nthe minimum at $K_s$. For each such law $T$, the derivative of\n$H_k(T)-\\g(k)$ with respect to $k$ is strictly negative at $K_s$.\n\\end{theorem}"
+      }
+    },
+    {
+      "id": "fixed-moments",
+      "title": "Keeping five moments unchanged",
+      "question": "How many transient states can changing only the sixth moment require?",
+      "assumptions": "Among all phase-type laws, fix the raw moments $m_j=j!$ for $1\\le j\\le 5$. Set $m_6=684+\\delta$ with $0<\\delta<36$.",
+      "conclusion": "One state fits the first five moments. The smallest number $M_6$ of transient states needed for all six satisfies\n\n$$\n\\frac{91}{\\delta}-5<M_6\\le 3\\left\\lceil\\frac{324}{\\delta}\\right\\rceil+1.\n$$\n\nFor $m_6=685$, this gives $M_6\\ge87$. The table after Theorem 7.1 sharpens the upper bound from 973 to **955** by taking Erlang order 318 in the construction.",
+      "idea": "Apply the moment bounds to the time remaining after a suitable age. This raises the lower bound for the example from 4 to 87 states.",
+      "scope": "The exact minimum for this example is unknown from these bounds. At the excluded endpoint $m_6=720$, an exponential law of mean one matches all six moments.",
+      "source": {
+        "file": "paper/fixed.tex",
+        "label": "th:fixed",
+        "tex": "\\begin{theorem}[A fixed five-moment list]\\label{th:fixed}\nLet $m_j=j!$ for $1\\le j\\le5$ and $m_6=684+\\delta$ with\n$0<\\delta<36$. These moments are realizable, and\n\\[\n M_5=1,\\qquad\n \\frac{91}{\\delta}-5<M_6\\le\n       3\\left\\lceil\\frac{324}{\\delta}\\right\\rceil+1 .\n\\]\n\\end{theorem}"
+      },
+      "cases": [
+        {
+          "given": "A phase-type law has $m_j=j!$ for $1\\le j\\le5$. Its sixth moment is 685.",
+          "claim": "A phase-type model with at most 25 transient states can match all six moments of this law.",
+          "verdict": "refuted",
+          "reason": "Here $\\delta=1$. The strict lower bound is $M_6>86$, so at least 87 states are necessary."
+        },
+        {
+          "given": "A phase-type law has $m_j=j!$ for $1\\le j\\le5$. Its sixth moment is 720.",
+          "claim": "A phase-type model with at most 25 transient states can match all six moments of this law.",
+          "verdict": "supported",
+          "reason": "An exponential law of mean one has $m_j=j!$ for every integer $j\\ge1$. One state suffices. This endpoint lies outside the theorem."
+        },
+        {
+          "given": "A phase-type law has $m_j=j!$ for $1\\le j\\le5$. The sixth moment is unknown.",
+          "claim": "A phase-type model with at most 25 transient states can match all six moments of this law.",
+          "verdict": "undetermined",
+          "reason": "Both 685 and 720 are possible. They give opposite answers to the question about 25 states."
+        }
+      ]
+    },
+    {
+      "id": "one-more-moment",
+      "title": "An exact jump in size",
+      "question": "Can we prescribe the increase caused by adding one moment?",
+      "assumptions": "Choose an integer $n\\ge2$. The moments may depend on $n$. Count the minimum number of transient states over all phase-type fits.",
+      "conclusion": "There is a strictly positive acyclic phase-type law whose first five moments need exactly 3 states and whose first six need exactly $n+2$. These minima hold over all phase-type fits and also over strictly positive fits. A mixture of three exponentials fits the first five.",
+      "idea": "Separate two time scales. Remove the time spent in two short-lived states and apply the order-five inequality to what remains.",
+      "scope": "Strict positivity means no mass at time zero. The first five moments in this construction can change with the target size.",
+      "source": {
+        "file": "paper/jump.tex",
+        "label": "th:jump",
+        "tex": "\\begin{theorem}[One additional moment]\\label{th:jump}\nFor each integer $n\\ge2$ there is a strictly positive acyclic PH\nlaw for which\n\\[\n                       M_5=3,\\qquad M_6=n+2.\n\\]\nBoth numbers are unchanged if all fits must be strictly positive.\nThe five-moment fit can be a mixture of three exponentials.\n\\end{theorem}"
+      }
+    }
+  ]
+}

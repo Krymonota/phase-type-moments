@@ -2,6 +2,8 @@
 
 [Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Calculations](checks/verify.py) · [Lean](lean/Statement.lean)
 
+[Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
+
 [Hexagon preprint 2612.03584v1](https://hexagonmath.org/2612.03584v1) · 17 December 2026
 
 A service time takes 2, 19 or 26 exponential stages. A chain with 25
@@ -9,6 +11,34 @@ states can match its first five moments. The sixth moment rules out
 every such chain, even one that can revisit states. The [opening
 example](paper/intro.tex) and [its calculation](checks/fitting.py)
 are a short way into the paper.
+
+## Using the theorem index
+
+The [guide](THEOREMS.md) gives the assumptions, conclusion and proof
+idea for each theorem. The [index](theorems.json) also includes the
+original TeX and the source revision.
+
+With Node.js 24 or later, install the [command line tool](https://www.npmjs.com/package/@krymonota/theorems-json)
+once. From the repository root, try a case before reading the answer.
+
+```sh
+npm install --global --ignore-scripts @krymonota/theorems-json@1.0.0
+theorems list --locate
+theorems cases fixed-moments --questions-only
+theorems cases fixed-moments
+```
+
+After editing the index, regenerate the guide and run the same check
+as the [GitHub Action](.github/workflows/check.yml).
+
+```sh
+theorems render > THEOREMS.md
+theorems check --guide THEOREMS.md --complete
+```
+
+The check compares the guide and every quoted theorem with the local
+files. Read the surrounding definitions and check the summaries and
+source revision separately.
 
 ## Checking the calculations
 
@@ -37,6 +67,11 @@ numbers, four log-convexity inequalities and the moment recurrence.
 The proof covers the rescaling, the polynomial identities and the
 interpolation between the two endpoints. The derivation from a Markov
 chain, the limiting arguments and the statistical results are on paper.
+
+The [Literature Link](literature-links/scalar-step.json) connects the
+[scalar lemma](paper/simplex.tex) and [recurrence](paper/algebra.tex)
+to both Lean statements. The [formalization record](formalization.yaml)
+lists their assumptions and the scope of the proof.
 
 Install [elan](https://lean-lang.org/install/) and run
 

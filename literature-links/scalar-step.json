@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "lem:scalar",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/simplex.tex",
+      "version": "5eba31ac542bf5c82ff7c0eefc4bd68e347f3189",
+      "sha256": "3f95e1144862d0ac1fd8ccab5b996c1591335d56af1d85dbef6f0bcb0f9ff5bc",
+      "location": {
+        "label": "lem:scalar"
+      },
+      "title": "Scalar step"
+    },
+    {
+      "type": "latex",
+      "uri": "../paper/algebra.tex",
+      "version": "5eba31ac542bf5c82ff7c0eefc4bd68e347f3189",
+      "sha256": "824dc28338ab648e44471e26fcc2c5dd07e60969af97b9ec8d82210f7eb040d3",
+      "location": {
+        "label": "eq:bell"
+      },
+      "title": "Recurrence for the derivatives"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "5eba31ac542bf5c82ff7c0eefc4bd68e347f3189",
+      "location": {
+        "module": "PhaseTypeMoments",
+        "declaration": "PhaseTypeMoments.scalar_step"
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "5eba31ac542bf5c82ff7c0eefc4bd68e347f3189",
+      "location": {
+        "module": "Statement",
+        "declaration": "PhaseTypeMoments.scalar_step_one_based"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "lemma",
+  "status": "partial",
+  "note": "The first declaration proves the strict inequality from the recurrence, six positive inputs and four log-convexity inequalities. The second uses the product and one-based summation from the paper. Differentiating to obtain the recurrence and deriving the hypotheses from absorption times remain in the paper."
+}

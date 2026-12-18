@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Phase-type moments
+  description: >
+    The scalar inequality for the fifth moment ratio, in two indexing
+    conventions.
+  authors:
+    - Niklas Friedrich Gerstner
+  responsible_maintainers:
+    - Niklas Friedrich Gerstner
+  license: Apache-2.0
+
+sources:
+  - title: A sharp threshold for moment ratios of phase-type distributions
+    authors:
+      - Niklas Friedrich Gerstner
+    id: https://hexagonmath.org/2612.03584v1
+    type: preprint
+    location: "Lemma labelled lem:scalar and recurrence labelled eq:bell"
+    relationship: formalizes
+    note: >
+      The alignment entries describe the parts checked in Lean. The source
+      revision is 5eba31ac542bf5c82ff7c0eefc4bd68e347f3189.
+    license: CC-BY-4.0
+
+classification:
+  msc2020:
+    - 60E15
+    - 60J27
+    - 60E05
+
+status:
+  scope: >
+    For real s at least two, six positive inputs with log-convex normalized
+    values and the specified recurrence imply the strict fifth moment
+    inequality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PhaseTypeMoments.scalar_step
+      file: lean/PhaseTypeMoments.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: PhaseTypeMoments.scalar_step_one_based
+      file: lean/Statement.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0 and Mathlib
+      prompting_notes: >
+        The author proposed a Lean verification and reviewed intermediate
+        work. Codex developed the proofs, wrote the code and drafted the
+        manuscript.
+
+fidelity:
+  divergences: >
+    The recurrence is an assumption. Its derivation by differentiation, the
+    probabilistic reductions, the limiting arguments and the statistical
+    tests are outside the formalization.
+
+review:
+  status: agent-reviewed
+  notes: >
+    The paper records the author’s final reading and the limits of that
+    review. The build replays the library and checks the axioms of the
+    one-based statement. The two declarations use the same mathematical
+    argument.
+
+alignment:
+  statements:
+    - source: "paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell"
+      lean: PhaseTypeMoments.scalar_step
+      module: PhaseTypeMoments
+      status: partial
+      note: >
+        Proves the scalar inequality after rescaling and checking the
+        endpoint polynomials and the interpolation.
+    - source: "paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell"
+      lean: PhaseTypeMoments.scalar_step_one_based
+      module: Statement
+      status: partial
+      note: >
+        Uses the finite product and the one-based sum printed in the paper.
