@@ -3,9 +3,8 @@ version: v0.4
 
 project:
   name: Phase-type moments
-  description: >
-    The scalar inequality for the fifth moment ratio, in two indexing
-    conventions.
+  description: Five integer moment inequalities for a recursive renewal representation,
+    including an initial atom at zero.
   authors:
     - Niklas Friedrich Gerstner
   responsible_maintainers:
@@ -16,13 +15,12 @@ sources:
   - title: A sharp threshold for moment ratios of phase-type distributions
     authors:
       - Niklas Friedrich Gerstner
-    id: https://hexagonmath.org/2612.03584v1
-    type: preprint
-    location: "Lemma labelled lem:scalar and recurrence labelled eq:bell"
+    id: https://github.com/Krymonota/phase-type-moments/tree/90b3972465b832c30b7dacf9c7cf9f4a80d18a5d/paper
+    type: manuscript
+    location: The integer-order part of Theorem th:main, Proposition prop:integer, Lemma
+      lem:scalar and recurrence eq:bell
     relationship: formalizes
-    note: >
-      The alignment entries describe the parts checked in Lean. The source
-      revision is 5eba31ac542bf5c82ff7c0eefc4bd68e347f3189.
+    note: The statements below refer to the TeX and Lean sources at 90b3972465b832c30b7dacf9c7cf9f4a80d18a5d.
     license: CC-BY-4.0
 
 classification:
@@ -32,10 +30,9 @@ classification:
     - 60E05
 
 status:
-  scope: >
-    For real s at least two, six positive inputs with log-convex normalized
-    values and the specified recurrence imply the strict fifth moment
-    inequality.
+  scope: The scalar result uses six positive inputs, log-convexity after normalization
+    and a recurrence. For recursive moment rows the proof then derives the bounds at
+    orders one through five by induction. It also accounts for immediate absorption.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -44,50 +41,95 @@ status:
     - Quot.sound
   main_results:
     - declaration: PhaseTypeMoments.scalar_step
-      file: lean/PhaseTypeMoments.lean
+      file: lean/PhaseTypeMoments/Scalar.lean
       sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
     - declaration: PhaseTypeMoments.scalar_step_one_based
       file: lean/Statement.lean
       sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PhaseTypeMoments.scalar_integer_steps
+      file: lean/PhaseTypeMoments/IntegerOrders.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PhaseTypeMoments.RenewalModel.ratio
+      file: lean/PhaseTypeMoments/Renewal.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PhaseTypeMoments.RenewalModel.ratio_with_atom
+      file: lean/PhaseTypeMoments/Atom.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
 
 automation:
   methods:
     - method: agent
       framework: OpenAI Codex
       tool_setup: Lean 4.37.0 and Mathlib
-      prompting_notes: >
-        The author proposed a Lean verification and reviewed intermediate
-        work. Codex developed the proofs, wrote the code and drafted the
-        manuscript.
+      prompting_notes: 'The author proposed a Lean verification and reviewed intermediate
+        work. Codex developed the proofs, wrote the code and drafted the manuscript.
+
+        '
 
 fidelity:
-  divergences: >
-    The recurrence is an assumption. Its derivation by differentiation, the
-    probabilistic reductions, the limiting arguments and the statistical
-    tests are outside the formalization.
+  divergences: The formal proof starts from a recursive representation by positive linear
+    averages, Erlang rows and return branches. The passage from a Markov chain to that
+    representation, differentiation of generating functions, equality cases, real orders,
+    counterexamples and statistical applications are in the paper.
 
 review:
   status: agent-reviewed
-  notes: >
-    The paper records the author’s final reading and the limits of that
-    review. The build replays the library and checks the axioms of the
-    one-based statement. The two declarations use the same mathematical
-    argument.
+  notes: The integer argument is new relative to the first preprint. The coefficient
+    check in Python uses the recurrence directly. The Lean script checks the axioms
+    of five declarations, including two forms of the scalar step.
 
 alignment:
   statements:
-    - source: "paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell"
+    - source: paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell
       lean: PhaseTypeMoments.scalar_step
-      module: PhaseTypeMoments
+      module: PhaseTypeMoments.Scalar
       status: partial
-      note: >
-        Proves the scalar inequality after rescaling and checking the
-        endpoint polynomials and the interpolation.
-    - source: "paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell"
+      note: 'Proves the scalar inequality after rescaling and checking the endpoint
+        polynomials and the interpolation.
+
+        '
+    - source: paper/simplex.tex, lem:scalar and paper/algebra.tex, eq:bell
       lean: PhaseTypeMoments.scalar_step_one_based
       module: Statement
       status: partial
-      note: >
-        Uses the finite product and the one-based sum printed in the paper.
+      note: 'Uses the finite product and the one-based sum printed in the paper.
+
+        '
+    - source: paper/algebra.tex, prop:integer
+      lean: PhaseTypeMoments.scalar_integer_steps
+      module: PhaseTypeMoments.IntegerOrders
+      status: partial
+      note: The algebraic statement proves all five strict inequalities from the six
+        normalized inputs and the recurrence. The paper derives the recurrence by differentiation.
+    - source: paper/intro.tex, th:main
+      lean: PhaseTypeMoments.RenewalModel.ratio
+      module: PhaseTypeMoments.Renewal
+      status: partial
+      note: Proves the lower bound for k = j+1 and j from zero to four, assuming the
+        recursive representation at a positive integer state budget.
+    - source: paper/intro.tex, th:main
+      lean: PhaseTypeMoments.RenewalModel.ratio_with_atom
+      module: PhaseTypeMoments.Atom
+      status: partial
+      note: Giving positive time probability p divides the order-one ratio by p and
+        preserves the four other ratios. The probability must be strictly positive.

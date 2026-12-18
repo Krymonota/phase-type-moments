@@ -136,4 +136,4 @@ Separate two time scales. Remove the time spent in two short-lived states and ap
 
 ## What was checked
 
-The [preprint](https://hexagonmath.org/2612.03584v1) proves the four results. [Lean](lean/Statement.lean) checks the strict scalar inequality in the proof of the first theorem, starting from the recurrence and log-convexity. The [calculations](checks/verify.py) check finite examples and identities. The [formalization record](formalization.yaml) describes the scope of the Lean proof.
+The [Lean proof](lean/PhaseTypeMoments/Renewal.lean) starts at the recursive representation and derives the five integer bounds. The [formalization record](formalization.yaml) explains which probabilistic steps and real orders use the written argument. The [checks](checks/verify.py) expand the certificates and verify the examples. [Version 1](https://hexagonmath.org/2612.03584v1) gives the original descent argument.

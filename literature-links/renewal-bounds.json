@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "th:main",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/intro.tex",
+      "version": "90b3972465b832c30b7dacf9c7cf9f4a80d18a5d",
+      "sha256": "dd09fbf20d05c1831f3fcc05a6c59b25f1621a358cb6e37e6ca9dd1421bbde5d",
+      "location": {
+        "label": "th:main"
+      },
+      "title": "Uniform threshold"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "90b3972465b832c30b7dacf9c7cf9f4a80d18a5d",
+      "location": {
+        "module": "PhaseTypeMoments.Renewal",
+        "declaration": "PhaseTypeMoments.RenewalModel.ratio"
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "90b3972465b832c30b7dacf9c7cf9f4a80d18a5d",
+      "location": {
+        "module": "PhaseTypeMoments.Atom",
+        "declaration": "PhaseTypeMoments.RenewalModel.ratio_with_atom"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "status": "partial",
+  "note": "For a row with the recursive representation, the first theorem proves the five integer bounds by induction. The second allows an initial atom at zero. The Markov representation, equality cases, real orders and counterexamples need further arguments in the paper."
+}

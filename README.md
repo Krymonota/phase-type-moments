@@ -6,6 +6,8 @@
 
 [Hexagon preprint 2612.03584v1](https://hexagonmath.org/2612.03584v1) · 17 December 2026
 
+The PDF in this repository is the second version. The link above opens the first version on Hexagon.
+
 A service time takes 2, 19 or 26 exponential stages. A chain with 25
 states can match its first five moments. The sixth moment rules out
 every such chain, even one that can revisit states. The [opening
@@ -23,7 +25,7 @@ python3 checks/verify.py
 The Python scripts use only the standard library. They were tested
 with Python 3.15.3. Keep assertions enabled.
 
-- [polynomial.py](checks/polynomial.py) expands the two certificates for the fifth ratio.
+- [polynomial.py](checks/polynomial.py) checks the polynomial identities at orders one through five.
 - [rings.py](checks/rings.py) checks when a return makes a ratio too small.
 - [fitting.py](checks/fitting.py) verifies the examples with five and six prescribed moments.
 - [sampling.py](checks/sampling.py) checks both tests with fixed sample sizes, 9 and 27.
@@ -33,17 +35,20 @@ values for display.
 
 ## Which part is formal?
 
-[Statement.lean](lean/Statement.lean) gives the scalar inequality with
-the products and sums used in the paper. Its inputs are six positive
-numbers, four log-convexity inequalities and the moment recurrence.
-The proof covers the rescaling, the polynomial identities and the
-interpolation between the two endpoints. The derivation from a Markov
-chain, the limiting arguments and the statistical results are on paper.
+The [integer proof](paper/algebra.tex) uses moments through order six.
+Lean derives all five bounds from a recursive description of the moment
+rows. The input describes how Erlang rows and returns are averaged.
 
-The [Literature Link](literature-links/scalar-step.json) connects the
-[scalar lemma](paper/simplex.tex) and [recurrence](paper/algebra.tex)
-to both Lean statements. The [formalization record](formalization.yaml)
-lists their assumptions and the scope of the proof.
+| Argument in the paper | Lean proof | Literature Link |
+| --- | --- | --- |
+| [Fifth scalar inequality](paper/simplex.tex) | [Scalar step](lean/PhaseTypeMoments/Scalar.lean) and [one-based indices](lean/Statement.lean) | [Scalar step](literature-links/scalar-step.json) |
+| [All five scalar inequalities](paper/algebra.tex) | [Integer orders](lean/PhaseTypeMoments/IntegerOrders.lean) | [Recurrence](literature-links/integer-steps.json) |
+| [Integer part of the threshold](paper/intro.tex) | [Induction](lean/PhaseTypeMoments/Renewal.lean) and [initial absorption](lean/PhaseTypeMoments/Atom.lean) | [Renewal bounds](literature-links/renewal-bounds.json) |
+
+The paper derives the representation from the chain. It also treats
+the equality cases, real orders, counterexamples and statistical tests.
+The [formalization record](formalization.yaml) states the hypotheses of
+each Lean result.
 
 Install [elan](https://lean-lang.org/install/) and run
 
@@ -53,10 +58,11 @@ python3 tools/check_lean.py
 ```
 
 The first command downloads dependencies for Lean 4.37.0. The second
-builds the proof, replays the four modules with `leanchecker` and
-checks that the final statement uses only `propext`, `Classical.choice`
-and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json) records
-the dependency revisions.
+builds the proofs, replays all eight library modules with `leanchecker` and
+checks the axioms of the five statements listed in
+[Statement.lean](lean/Statement.lean). They use only `propext`,
+`Classical.choice` and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json)
+records the dependency revisions.
 
 ## Rebuilding the paper
 
